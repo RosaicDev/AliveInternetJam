@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://btyxs5vrtkk1b"]
+
+[ext_resource type="Script" uid="uid://bunvbwdcevh4f" path="res://player/Player.cs" id="1_oul6g"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="2_yw30f"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_qjkh3"]
+[ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="4_g6k8r"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g1dw6"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_g1dw6"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_yw30f"]
+size = Vector3(0.25, 0.25, 0.25)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yw30f"]
+albedo_color = Color(0.97981495, 0, 0.055404313, 1)
+
+[sub_resource type="Resource" id="Resource_boad6"]
+script = ExtResource("3_qjkh3")
+
+[sub_resource type="Resource" id="Resource_rgyib"]
+script = ExtResource("4_g6k8r")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_d1od2"]
+
+[node name="Player" type="CharacterBody3D" unique_id=617111590]
+script = ExtResource("1_oul6g")
+MinVerticalRange = -1.3962634015954636
+MaxVerticalRange = 0.4709945519431898
+MaxZoom = 15.0
+MinZoom = 4.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1282740541]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_g1dw6")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=848802245]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_g1dw6")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1912133055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.50048506, -0.52716327)
+mesh = SubResource("BoxMesh_yw30f")
+surface_material_override/0 = SubResource("StandardMaterial3D_yw30f")
+
+[node name="PlayerCam" type="Node3D" parent="." unique_id=1162099841 node_paths=PackedStringArray("follow_target", "look_at_target")]
+unique_name_in_owner = true
+transform = Transform3D(0.9999997, 0, 0, 0, 0.98195726, 0.18901218, 0, -0.18901218, 0.98195726, 0, 2.474, 4.551)
+script = ExtResource("2_yw30f")
+follow_mode = 6
+follow_target = NodePath("..")
+look_at_mode = 2
+look_at_target = NodePath("..")
+tween_resource = SubResource("Resource_boad6")
+camera_3d_resource = SubResource("Resource_rgyib")
+follow_offset = Vector3(0, 2.474, 0)
+follow_distance = 4.551
+spring_length = 4.551
+shape = SubResource("SphereShape3D_d1od2")
+look_at_offset = Vector3(0, 1.598, 0)
+align_transform_with_view = Callable()
+align_position_with_view = Callable()
+align_rotation_with_view = Callable()
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"

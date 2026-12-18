@@ -1,0 +1,19 @@
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2012
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AliveInternetJam", "AliveInternetJam.csproj", "{FDA6D105-3E9A-4423-B29C-2F98A8138646}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+	Debug|Any CPU = Debug|Any CPU
+	ExportDebug|Any CPU = ExportDebug|Any CPU
+	ExportRelease|Any CPU = ExportRelease|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{FDA6D105-3E9A-4423-B29C-2F98A8138646}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FDA6D105-3E9A-4423-B29C-2F98A8138646}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FDA6D105-3E9A-4423-B29C-2F98A8138646}.ExportDebug|Any CPU.ActiveCfg = ExportDebug|Any CPU
+		{FDA6D105-3E9A-4423-B29C-2F98A8138646}.ExportDebug|Any CPU.Build.0 = ExportDebug|Any CPU
+		{FDA6D105-3E9A-4423-B29C-2F98A8138646}.ExportRelease|Any CPU.ActiveCfg = ExportRelease|Any CPU
+		{FDA6D105-3E9A-4423-B29C-2F98A8138646}.ExportRelease|Any CPU.Build.0 = ExportRelease|Any CPU
+	EndGlobalSection
+EndGlobal

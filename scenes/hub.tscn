@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://cacasdleyte5m"]
+
+[ext_resource type="PackedScene" uid="uid://btyxs5vrtkk1b" path="res://player/player.tscn" id="1_qssp3"]
+[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="5_bfqb0"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_d1od2"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_d1od2"]
+size = Vector2(50, 50)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_7wvbm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oul6g"]
+albedo_texture = SubResource("PlaceholderTexture2D_7wvbm")
+
+[sub_resource type="BoxMesh" id="BoxMesh_qssp3"]
+
+[node name="Hub" type="Node3D" unique_id=1963591861]
+
+[node name="Player" parent="." unique_id=617111590 instance=ExtResource("1_qssp3")]
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1888543490]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1300680342]
+shape = SubResource("WorldBoundaryShape3D_d1od2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1392820242]
+mesh = SubResource("PlaneMesh_d1od2")
+surface_material_override/0 = SubResource("StandardMaterial3D_oul6g")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=858924970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7822647, 0.5, -9.811922)
+mesh = SubResource("BoxMesh_qssp3")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1876724975]
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 0.9819741, 0.18901543, 0, -0.18901543, 0.9819741, 0, 2.474, 4.551)
+top_level = true
+
+[node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=389504987]
+process_priority = 300
+process_physics_priority = 300
+script = ExtResource("5_bfqb0")
+metadata/_custom_type_script = "uid://bd046eokvcnu2"
