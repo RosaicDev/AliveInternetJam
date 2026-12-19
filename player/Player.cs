@@ -1,4 +1,5 @@
 using Godot;
+using System;
 using PhantomCamera;
 
 public partial class Player : CharacterBody3D
@@ -18,19 +19,14 @@ public partial class Player : CharacterBody3D
 
 	[Export(PropertyHint.Range, "0, 20, 1")]
 	public float MinZoom;
+
+	[Export] public float TurnSpeed = 6.0f;
 	
+	[Export] public float GroundAcceleration = 50.0f;
+	[Export] public float AirAcceleration = 50.0f;
+ 	
 	public const float Speed = 5.0f;
 	public const float JumpVelocity = 4.5f;
-
-	[ExportGroup("Movement")]
-	[Export(PropertyHint.Range, "0, 100, 0.5")]
-	public float GroundAcceleration = 50.0f;
-
-	[Export(PropertyHint.Range, "0, 100, 0.5")]
-	public float AirAcceleration = 18.0f;
-
-	[Export(PropertyHint.Range, "0, 30, 0.1")]
-	public float TurnSpeed = 15.0f;
 
 	private PhantomCamera3D _playerCam;
 	
@@ -55,7 +51,7 @@ public partial class Player : CharacterBody3D
 						MaxVerticalRange
 					),
 					currentRotation.Y - mouseMotion.Relative.X * MouseSensitivity,
-					currentRotation.Z
+					Rotation.Z
 				)
 			);
 		}
@@ -81,35 +77,56 @@ public partial class Player : CharacterBody3D
 
 	public override void _PhysicsProcess(double delta)
 	{
-		float dt = (float)delta;
-		bool grounded = IsOnFloor();
-		bool jumping = grounded && Input.IsActionJustPressed("Jump");
 		Vector3 velocity = Velocity;
 
-		if (jumping)
-			velocity.Y = JumpVelocity;
-		else if (!grounded)
-			velocity += GetGravity() * dt;
-
-		Vector2 inputDir = Input.GetVector("Left", "Right", "Forward", "Backward");
-		float cameraYaw = _playerCam.GetThirdPersonRotation().Y;
-		Vector3 direction = new Vector3(inputDir.X, 0, inputDir.Y).Rotated(Vector3.Up, cameraYaw);
-		Vector3 targetVelocity = direction * Speed;
-		Vector3 horizontal = new Vector3(velocity.X, 0, velocity.Z);
-		
-		if (grounded && !jumping)
-			horizontal = horizontal.MoveToward(targetVelocity, GroundAcceleration * dt);
-		else if (!inputDir.IsZeroApprox())
-			horizontal = horizontal.MoveToward(targetVelocity, AirAcceleration * dt);
-		
-		if (!horizontal.IsZeroApprox())
+		// Add the gravity.
+		if (!IsOnFloor())
 		{
-			float targetYaw = Mathf.Atan2(-horizontal.X, -horizontal.Z);
-			float yaw = Mathf.RotateToward(GlobalRotation.Y, targetYaw, TurnSpeed * dt);
-			GlobalRotation = new Vector3(0, yaw, 0);
+			velocity += GetGravity() * (float)delta;
 		}
 
-		Velocity = new Vector3(horizontal.X, velocity.Y, horizontal.Z);
+		// Handle Jump.
+		if (Input.IsActionJustPressed("Jump") && IsOnFloor())
+		{
+			velocity.Y = JumpVelocity;
+		}
+		
+		// Get direction of input
+		Vector2 inputDir = Input.GetVector("Left", "Right", "Forward", "Backward");
+		Vector3 direction = new Vector3(inputDir.X, 0, inputDir.Y).Rotated(Vector3.Up, _playerCam.GetThirdPersonRotation().Y);
+		
+		if (direction != Vector3.Zero)
+		{
+			float targetYaw = Mathf.Atan2(-direction.X, -direction.Z);
+			float nextYaw = Mathf.RotateToward(
+				Rotation.Y,
+				targetYaw,
+				TurnSpeed * (float)delta
+			);
+			Rotation = new Vector3(0, nextYaw, 0);
+		}
+		
+		Vector3 targetVelocity = direction * Speed;
+		Vector3 horizontalVelocity = new Vector3(velocity.X, 0.0f, velocity.Z);
+		
+		// move ground accel
+		if (IsOnFloor())
+		{
+			horizontalVelocity = horizontalVelocity.MoveToward(
+				targetVelocity,
+				GroundAcceleration * (float)delta
+			);
+		} else if (direction != Vector3.Zero)
+		{
+			horizontalVelocity = horizontalVelocity.MoveToward(
+				targetVelocity,
+				AirAcceleration * (float)delta
+			);
+		}
+		
+		velocity.X = horizontalVelocity.X;
+		velocity.Z = horizontalVelocity.Z;
+		Velocity = velocity;
 		MoveAndSlide();
 	}
 }
