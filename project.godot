@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 PhantomCameraManager="*res://addons/phantom_camera/scripts/managers/phantom_camera_manager.gd"
+DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
 
 [display]
 
@@ -30,7 +31,7 @@ project/assembly_name="AliveInternetJam"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot_git/plugin.cfg", "res://addons/phantom_camera/plugin.cfg")
+enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg", "res://addons/godot_git/plugin.cfg", "res://addons/phantom_camera/plugin.cfg")
 
 [gui]
 
