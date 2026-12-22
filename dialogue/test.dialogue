@@ -1,0 +1,11 @@
+~ start
+Nathan: [[Hi|Hello|Howdy]], this is some dialogue.
+Nathan: Here are some choices.
+- Hello
+	Nathan: You picked the first one.
+- Goodbye
+	Nathan: You picked the second one.
+- Start => start
+- End => END
+Nathan: For more information see the online documentation.
+=> END

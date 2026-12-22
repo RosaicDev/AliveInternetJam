@@ -1,3 +1,19 @@
 [gd_scene format=3 uid="uid://dl125nceq0wi8"]
 
+[ext_resource type="PackedScene" uid="uid://bjovwt7knkqw1" path="res://dialogue/Balloon.tscn" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://cacasdleyte5m" path="res://scenes/hub.tscn" id="1_yqjtg"]
+
 [node name="Game" type="Node3D" unique_id=1446663691]
+
+[node name="Hub" parent="." unique_id=1963591861 instance=ExtResource("1_yqjtg")]
+
+[node name="UI" type="Control" parent="." unique_id=1341182731]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="ExampleBalloon" parent="UI" unique_id=615431052 instance=ExtResource("1_uwrxv")]
