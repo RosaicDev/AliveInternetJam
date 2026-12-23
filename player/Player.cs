@@ -61,7 +61,7 @@ public partial class Player : CharacterBody3D
 		}
 
 		if (@event.IsActionPressed("ZoomIn") && _playerCam.SpringLength > MinZoom)
-			DialogueManager.ShowDialogueBalloon(_dialogueResource, _dialogueCue);
+			_playerCam.SpringLength -= ZoomSensitivity;
 		
 		if (@event.IsActionPressed("ZoomOut") && _playerCam.SpringLength < MaxZoom)
 			_playerCam.SpringLength += ZoomSensitivity;
