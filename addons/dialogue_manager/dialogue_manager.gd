@@ -641,6 +641,10 @@ func show_example_dialogue_balloon(resource: DialogueResource, cue: String = "",
 
 ## Show the configured dialogue balloon
 func show_dialogue_balloon(resource: DialogueResource, cue: String = "", extra_game_states: Array = []) -> Node:
+	var chat := get_tree().get_first_node_in_group(&"chat_balloon")
+	if chat != null:
+		return show_dialogue_balloon_scene(chat, resource, cue, extra_game_states)
+
 	var balloon_path: String = DMSettings.get_setting(DMSettings.BALLOON_PATH, _get_example_balloon_path())
 	if not ResourceLoader.exists(balloon_path):
 		balloon_path = _get_example_balloon_path()
@@ -677,15 +681,18 @@ func static_id_to_line_ids(resource: DialogueResource, static_id: String) -> Pac
 
 # Call "start" on the given balloon.
 func _start_balloon(balloon: Node, resource: DialogueResource, cue: String, extra_game_states: Array) -> void:
+	if not is_instance_valid(balloon) or balloon.is_queued_for_deletion():
+		return
+
 	dialogue_started.emit(resource)
 
-	assert(get_current_scene.is_valid())
+	if balloon.get_parent() == null:
+		assert(get_current_scene.is_valid())
 
-	var current_scene: Node = get_current_scene.call()
+		var current_scene: Node = get_current_scene.call()
+		assert(is_instance_valid(current_scene))
 
-	assert(is_instance_valid(current_scene))
-
-	current_scene.add_child(balloon)
+		current_scene.add_child(balloon)
 
 	if balloon.has_method(&"start"):
 		balloon.start(resource, cue, extra_game_states)

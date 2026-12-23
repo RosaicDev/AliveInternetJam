@@ -197,11 +197,15 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[node name="GameUI" type="CanvasLayer" unique_id=615431052]
+[node name="ChatUI" type="CanvasLayer" unique_id=615431052 node_paths=PackedStringArray("_chatEntry", "_quickChatButton", "_quickChat", "_quickChatList")]
 layer = 100
 script = ExtResource("1_36de5")
+_chatEntry = NodePath("Chat/Bottom/VBoxContainer/MainBox/MarginBox/VBoxInner/ChatWindow/MarginContainer/ChatEntry")
+_quickChatButton = NodePath("Chat/Bottom/VBoxContainer/QuickChatButton")
+_quickChat = NodePath("Chat/QuickChat")
+_quickChatList = NodePath("Chat/QuickChat/QuickChatList")
 
-[node name="Balloon" type="Control" parent="." unique_id=197696518]
+[node name="Chat" type="Control" parent="." unique_id=197696518]
 unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 15
@@ -212,7 +216,7 @@ grow_vertical = 2
 mouse_filter = 1
 theme = SubResource("Theme_qq3yp")
 
-[node name="Bottom" type="MarginContainer" parent="Balloon" unique_id=1192375565]
+[node name="Bottom" type="MarginContainer" parent="Chat" unique_id=1192375565]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -227,11 +231,12 @@ theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 750
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Balloon/Bottom" unique_id=215070833]
+[node name="VBoxContainer" type="VBoxContainer" parent="Chat/Bottom" unique_id=215070833]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Button" type="Button" parent="Balloon/Bottom/VBoxContainer" unique_id=992408796]
+[node name="QuickChatButton" type="Button" parent="Chat/Bottom/VBoxContainer" unique_id=992408796]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -243,14 +248,14 @@ icon = ExtResource("2_yq6a1")
 icon_alignment = 1
 expand_icon = true
 
-[node name="MainBox" type="PanelContainer" parent="Balloon/Bottom/VBoxContainer" unique_id=66397601]
+[node name="MainBox" type="PanelContainer" parent="Chat/Bottom/VBoxContainer" unique_id=66397601]
 clip_children = 2
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_55gim")
 
-[node name="MarginBox" type="MarginContainer" parent="Balloon/Bottom/VBoxContainer/MainBox" unique_id=338276858]
+[node name="MarginBox" type="MarginContainer" parent="Chat/Bottom/VBoxContainer/MainBox" unique_id=338276858]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_left = 5
@@ -258,52 +263,50 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="VBoxInner" type="VBoxContainer" parent="Balloon/Bottom/VBoxContainer/MainBox/MarginBox" unique_id=1766776214]
+[node name="VBoxInner" type="VBoxContainer" parent="Chat/Bottom/VBoxContainer/MainBox/MarginBox" unique_id=1766776214]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="ChatWindow" type="PanelContainer" parent="Balloon/Bottom/VBoxContainer/MainBox/MarginBox/VBoxInner" unique_id=706039471]
+[node name="ChatWindow" type="PanelContainer" parent="Chat/Bottom/VBoxContainer/MainBox/MarginBox/VBoxInner" unique_id=706039471]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_yq6a1")
 
-[node name="MarginContainer" type="MarginContainer" parent="Balloon/Bottom/VBoxContainer/MainBox/MarginBox/VBoxInner/ChatWindow" unique_id=1649660917]
+[node name="MarginContainer" type="MarginContainer" parent="Chat/Bottom/VBoxContainer/MainBox/MarginBox/VBoxInner/ChatWindow" unique_id=1649660917]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="ChatWindow" type="VBoxContainer" parent="Balloon/Bottom/VBoxContainer/MainBox/MarginBox/VBoxInner/ChatWindow/MarginContainer" unique_id=141270408]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="ChatEntry" type="RichTextLabel" parent="Balloon/Bottom/VBoxContainer/MainBox/MarginBox/VBoxInner/ChatWindow/MarginContainer/ChatWindow" unique_id=746798920]
+[node name="ChatEntry" type="RichTextLabel" parent="Chat/Bottom/VBoxContainer/MainBox/MarginBox/VBoxInner/ChatWindow/MarginContainer" unique_id=746798920]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 12
 bbcode_enabled = true
-text = "[color=yellow]Player:[/color] This is some text that can be really really big so let test howsdfg hello"
 fit_content = true
-scroll_active = false
+resize_font_to_fit = true
+maximum_font_size = 10
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Balloon/Bottom/VBoxContainer/MainBox/MarginBox/VBoxInner" unique_id=1010129653]
+[node name="HBoxContainer" type="HBoxContainer" parent="Chat/Bottom/VBoxContainer/MainBox/MarginBox/VBoxInner" unique_id=1010129653]
 layout_mode = 2
 size_flags_vertical = 17
 theme_override_constants/separation = 8
 
-[node name="ChatBox" type="PanelContainer" parent="Balloon/Bottom/VBoxContainer/MainBox/MarginBox/VBoxInner/HBoxContainer" unique_id=789223761]
+[node name="ChatBox" type="PanelContainer" parent="Chat/Bottom/VBoxContainer/MainBox/MarginBox/VBoxInner/HBoxContainer" unique_id=789223761]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_dtc8h")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="Balloon/Bottom/VBoxContainer/MainBox/MarginBox/VBoxInner/HBoxContainer/ChatBox" unique_id=1149056414]
+[node name="RichTextLabel" type="RichTextLabel" parent="Chat/Bottom/VBoxContainer/MainBox/MarginBox/VBoxInner/HBoxContainer/ChatBox" unique_id=1149056414]
 layout_mode = 2
 theme_override_colors/default_color = Color(0.8033249, 0.8033249, 0.8033249, 1)
 text = "Chat is disabled"
 resize_font_to_fit = true
 
-[node name="QuickChat" type="PanelContainer" parent="Balloon" unique_id=397332405]
+[node name="QuickChat" type="PanelContainer" parent="Chat" unique_id=397332405]
+unique_name_in_owner = true
+visible = false
 layout_mode = 0
 offset_left = 42.0
 offset_top = 347.0
@@ -311,32 +314,32 @@ offset_right = 146.0
 offset_bottom = 422.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_kyfo1")
 
-[node name="QuickChatList" type="VBoxContainer" parent="Balloon/QuickChat" unique_id=1985102907]
+[node name="QuickChatList" type="VBoxContainer" parent="Chat/QuickChat" unique_id=1985102907]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="Balloon/QuickChat/QuickChatList" unique_id=1928394231]
+[node name="Button" type="Button" parent="Chat/QuickChat/QuickChatList" unique_id=1928394231]
 layout_mode = 2
 theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_kw0pq")
 text = "Hello"
 
-[node name="Button2" type="Button" parent="Balloon/QuickChat/QuickChatList" unique_id=1097398826]
+[node name="Button2" type="Button" parent="Chat/QuickChat/QuickChatList" unique_id=1097398826]
 layout_mode = 2
 theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_kw0pq")
-text = "Hello"
+text = "Goodbye"
 
-[node name="Button3" type="Button" parent="Balloon/QuickChat/QuickChatList" unique_id=1491462105]
+[node name="Button3" type="Button" parent="Chat/QuickChat/QuickChatList" unique_id=1491462105]
 layout_mode = 2
 theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_kw0pq")
-text = "Hello"
+text = "Start"
 
-[node name="Button4" type="Button" parent="Balloon/QuickChat/QuickChatList" unique_id=1332622326]
+[node name="Button4" type="Button" parent="Chat/QuickChat/QuickChatList" unique_id=1332622326]
 layout_mode = 2
 theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = SubResource("StyleBoxFlat_kw0pq")
-text = "Hello"
+text = "End"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=140912110]
 unique_name_in_owner = true

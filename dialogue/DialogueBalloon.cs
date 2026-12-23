@@ -1,246 +1,177 @@
 using Godot;
 using Godot.Collections;
+using System;
+using System.Globalization;
+using System.Linq;
+using System.Threading.Tasks;
 
-namespace DialogueManagerRuntime
+namespace DialogueManagerRuntime;
+
+public partial class DialogueBalloon : CanvasLayer
 {
-  public partial class DialogueBalloon : CanvasLayer
-  {
-    [Export] public Resource DialogueResource;
-    [Export] public string StartFromLabel = "";
-    [Export] public bool AutoStart = false;
-    [Export] public string NextAction = "ui_accept";
-    [Export] public string SkipAction = "ui_cancel";
+	[Export] private RichTextLabel _chatEntry;
+	[Export] private Button _quickChatButton;
+	[Export] private PanelContainer _quickChat;
+	[Export] private VBoxContainer _quickChatList;
 
+	public event Action<string> QuickReplySent;
 
-    Control balloon;
-    RichTextLabel characterLabel;
-    DialogueLabel dialogueLabel;
-    DialogueResponsesMenu responsesMenu;
+	private Resource _dialogueResource;
+	private Array<Variant> _gameStates;
+	private Array<DialogueResponse> _responses;
 
-    Array<Variant> temporaryGameStates = [];
-    bool isWaitingForInput = false;
-    bool willHideBalloon = false;
+	public override void _Ready()
+	{
+		_chatEntry.ScrollFollowing = true;
+		_quickChatButton.Pressed += () => _quickChat.Visible = !_quickChat.Visible;
 
-    DialogueLine dialogueLine;
-    DialogueLine DialogueLine
-    {
-      get => dialogueLine;
-      set
-      {
-        // Dialogue has finished so close the balloon
-        if (value == null)
-        {
-          if (Owner == null)
-          {
-            QueueFree();
-          }
-          else
-          {
-            Hide();
-          }
-          return;
-        }
+		foreach (Button button in _quickChatList.GetChildren().OfType<Button>())
+		{
+			button.Pressed += () =>
+			{
+				SendMessage("Player", button.Text);
+				QuickReplySent?.Invoke(GetReplyKey(button));
+			};
+		}
+	}
 
-        dialogueLine = value;
-        ApplyDialogueLine();
-      }
-    }
+	public override void _ExitTree()
+	{
+		EndDialogue();
+	}
 
-    Timer MutationCooldown = new();
-    
+	public void Start(Resource dialogueResource, string label = "", Array<Variant> extraGameStates = null)
+	{
+		if (_dialogueResource != null || !IsInstanceValid(dialogueResource)) return;
 
-    public override void _Ready()
-    {
-      // balloon = GetNode<Control>("%Balloon");
-      // characterLabel = GetNode<RichTextLabel>("%CharacterLabel");
-      // dialogueLabel = GetNode<DialogueLabel>("%DialogueLabel");
-      // responsesMenu = GetNode<DialogueResponsesMenu>("%ResponsesMenu");
-      //
-      // // balloon.Hide();
-      //
-      // balloon.GuiInput += (@event) =>
-      // {
-      //   if (dialogueLabel.IsTyping)
-      //   {
-      //     bool mouseWasClicked = @event is InputEventMouseButton && (@event as InputEventMouseButton).ButtonIndex == MouseButton.Left && @event.IsPressed();
-      //     bool skipButtonWasPressed = @event.IsActionPressed(SkipAction);
-      //     if (mouseWasClicked || skipButtonWasPressed)
-      //     {
-      //       GetViewport().SetInputAsHandled();
-      //       dialogueLabel.SkipTyping();
-      //       return;
-      //     }
-      //   }
-      //
-      //   if (!isWaitingForInput) return;
-      //   if (dialogueLine.Responses.Count > 0) return;
-      //
-      //   GetViewport().SetInputAsHandled();
-      //
-      //   if (@event is InputEventMouseButton && @event.IsPressed() && (@event as InputEventMouseButton).ButtonIndex == MouseButton.Left)
-      //   {
-      //     Next(dialogueLine.NextId);
-      //   }
-      //   else if (@event.IsActionPressed(NextAction) && GetViewport().GuiGetFocusOwner() == balloon)
-      //   {
-      //     Next(dialogueLine.NextId);
-      //   }
-      // };
-      //
-      // if (string.IsNullOrEmpty(responsesMenu.NextAction))
-      // {
-      //   responsesMenu.NextAction = NextAction;
-      // }
-      // responsesMenu.ResponseSelected += (response) =>
-      // {
-      //   Next(response.NextId);
-      // };
-      //
-      //
-      // // Hide the balloon when a mutation is running
-      // MutationCooldown.Timeout += () =>
-      // {
-      //   if (willHideBalloon)
-      //   {
-      //     willHideBalloon = false;
-      //     balloon.Hide();
-      //   }
-      // };
-      // AddChild(MutationCooldown);
-      //
-      // DialogueManager.Mutated += OnMutated;
-      //
-      // if (AutoStart)
-      // {
-      //   if (!IsInstanceValid(DialogueResource))
-      //   {
-      //     throw new System.Exception(DialogueManager.GetErrorMessage(143));
-      //   }
-      //   Start();
-      // }
-    }
+		_dialogueResource = dialogueResource;
+		_gameStates = new Array<Variant> { this } + (extraGameStates ?? []);
+		Next(label);
+	}
 
+	private async void Next(string nextId)
+	{
+		Array<Variant> gameStates = _gameStates;
+		try
+		{
+			while (gameStates == _gameStates)
+			{
+				DialogueLine line = await DialogueManager.GetNextDialogueLine(
+					_dialogueResource, nextId, gameStates, MutationBehaviour.Wait);
+				if (gameStates != _gameStates || line == null) break;
 
-    public override void _ExitTree()
-    {
-      DialogueManager.Mutated -= OnMutated;
-    }
+				await ShowMessage(line);
+				foreach (DialogueLine concurrentLine in line.ConcurrentLines)
+				{
+					if (gameStates != _gameStates) return;
+					await ShowMessage(concurrentLine);
+				}
 
-    public override async void _Notification(int what)
-    {
-      // Detect a change of locale and update the current dialogue line to show the new language
-      if (what == NotificationTranslationChanged && IsInstanceValid(dialogueLabel))
-      {
-        float visibleRatio = dialogueLabel.VisibleRatio;
-        DialogueLine = await DialogueManager.GetNextDialogueLine(DialogueResource, DialogueLine.Id, temporaryGameStates);
-        if (visibleRatio < 1.0f)
-        {
-          dialogueLabel.SkipTyping();
-        }
-      }
-    }
+				if (gameStates != _gameStates) return;
+				if (line.Responses.Count > 0)
+				{
+					_responses = line.Responses;
+					if (!_quickChatList.GetChildren().OfType<Button>().Any(CanReply))
+					{
+						GD.PushWarning($"No QuickChat button matches an allowed response on line {line.Id}.");
+						break;
+					}
 
+					QuickReplySent += _onQuickReplySent;
+					return;
+				}
 
-    public async void Start(Resource dialogueResource = null, string label = "", Array<Variant> extraGameStates = null)
-    {
-      temporaryGameStates = new Array<Variant> { this } + (extraGameStates ?? []);
-      isWaitingForInput = false;
+				if (!string.IsNullOrEmpty(line.Time))
+					await WaitBetweenLines(line);
 
-      if (IsInstanceValid(dialogueResource))
-      {
-        DialogueResource = dialogueResource;
-      }
-      if (label != "")
-      {
-        StartFromLabel = label;
-      }
+				nextId = line.NextId;
+			}
+		}
+		catch (Exception exception)
+		{
+			GD.PushError(exception.ToString());
+		}
 
-      DialogueLine = await DialogueManager.GetNextDialogueLine(DialogueResource, StartFromLabel, temporaryGameStates);
-      Show();
-    }
+		if (gameStates == _gameStates)
+			EndDialogue();
+	}
 
+	private static string GetReplyKey(Button button)
+	{
+		return button.GetMeta("reply", button.Text).AsString().Trim();
+	}
 
-    public async void Next(string nextId)
-    {
-      DialogueLine = await DialogueManager.GetNextDialogueLine(DialogueResource, nextId, temporaryGameStates);
-    }
+	private bool CanReply(Button button)
+	{
+		return !button.Disabled && FindResponse(GetReplyKey(button)) != null;
+	}
 
+	private DialogueResponse FindResponse(string reply)
+	{
+		foreach (DialogueResponse response in _responses)
+		{
+			if (!response.IsAllowed) continue;
+			string key = response.GetTagValue("reply");
+			if (string.IsNullOrEmpty(key)) key = response.Text;
+			if (string.Equals(key.Trim(), reply, StringComparison.OrdinalIgnoreCase))
+				return response;
+		}
+		return null;
+	}
 
-    #region Helpers
+	private void _onQuickReplySent(string reply)
+	{
+		DialogueResponse response = FindResponse(reply);
+		if (response == null) return;
 
+		QuickReplySent -= _onQuickReplySent;
+		_responses = null;
+		Next(response.NextId);
+	}
 
-    private async void ApplyDialogueLine()
-    {
-      MutationCooldown.Stop();
+	private async Task ShowMessage(DialogueLine line)
+	{
+		Array<Variant> gameStates = _gameStates;
+		int start = string.IsNullOrEmpty(line.Text)
+			? _chatEntry.GetTotalCharacterCount()
+			: SendMessage(line.Character, line.Text);
 
-      isWaitingForInput = false;
-      balloon.FocusMode = Control.FocusModeEnum.All;
-      balloon.GrabFocus();
+		foreach (Godot.Collections.Array mutation in line.InlineMutations)
+		{
+			_chatEntry.VisibleCharacters = start + mutation[0].AsInt32();
+			await DialogueManager.Mutate(mutation[1].AsGodotDictionary(), line.ExtraGameStates, true);
+			if (gameStates != _gameStates) return;
+			_chatEntry.VisibleCharacters = -1;
+		}
+	}
 
-      // Set up the character name
-      characterLabel.Visible = !string.IsNullOrEmpty(dialogueLine.Character);
-      characterLabel.Text = Tr(dialogueLine.Character, "dialogue");
+	private static async Task WaitBetweenLines(DialogueLine line)
+	{
+		if (!double.TryParse(line.Time, NumberStyles.Float, CultureInfo.InvariantCulture, out double seconds))
+			seconds = line.Text.Length * 0.02;
 
-      // Set up the dialogue
-      dialogueLabel.Hide();
-      dialogueLabel.DialogueLine = dialogueLine;
+		if (seconds <= 0) return;
+		using DMMutationBatch batch = DialogueManager.StartMutationBatch();
+		await batch.WaitForSeconds(seconds);
+	}
 
-      // Set up the responses
-      responsesMenu.Hide();
-      responsesMenu.Responses = dialogueLine.Responses;
+	private int SendMessage(string playerName, string message)
+	{
+		if (!string.IsNullOrEmpty(playerName))
+			_chatEntry.AppendText($"[color=yellow]{playerName}: [/color]");
 
-      // Type out the text
-      balloon.Show();
-      willHideBalloon = false;
-      dialogueLabel.Show();
-      if (!string.IsNullOrEmpty(dialogueLine.Text))
-      {
-        dialogueLabel.TypeOut();
-        await ToSignal(dialogueLabel, DialogueLabel.SignalName.FinishedTyping);
-      }
+		int start = _chatEntry.GetTotalCharacterCount();
+		_chatEntry.AppendText(message + "\n");
+		return start;
+	}
 
-      // Wait for input
-      if (dialogueLine.Responses.Count > 0)
-      {
-        balloon.FocusMode = Control.FocusModeEnum.None;
-        responsesMenu.Show();
-        responsesMenu.FocusFirstItem();
-      }
-      else if (!string.IsNullOrEmpty(dialogueLine.Time))
-      {
-        if (!float.TryParse(dialogueLine.Time, out float time))
-        {
-          time = dialogueLine.Text.Length * 0.02f;
-        }
-        await ToSignal(GetTree().CreateTimer(time), Timer.SignalName.Timeout);
-        Next(dialogueLine.NextId);
-      }
-      else
-      {
-        isWaitingForInput = true;
-        balloon.FocusMode = Control.FocusModeEnum.All;
-        balloon.GrabFocus();
-      }
-    }
-
-
-    #endregion
-
-
-    #region signals
-
-
-    private void OnMutated(Dictionary mutation)
-    {
-      if (!(bool)mutation["is_inline"])
-      {
-        isWaitingForInput = false;
-        willHideBalloon = true;
-        MutationCooldown.Start(0.1f);
-      }
-    }
-
-
-    #endregion
-  }
+	private void EndDialogue()
+	{
+		QuickReplySent -= _onQuickReplySent;
+		_responses = null;
+		_dialogueResource = null;
+		_gameStates = null;
+		if (IsInstanceValid(_chatEntry))
+			_chatEntry.VisibleCharacters = -1;
+	}
 }

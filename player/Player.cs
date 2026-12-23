@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using DialogueManagerRuntime;
 using PhantomCamera;
 
 public partial class Player : CharacterBody3D
@@ -24,6 +25,9 @@ public partial class Player : CharacterBody3D
 	
 	[Export] public float GroundAcceleration = 50.0f;
 	[Export] public float AirAcceleration = 50.0f;
+
+	[Export] private Resource _dialogueResource;
+	[Export] private string _dialogueCue;
  	
 	public const float Speed = 5.0f;
 	public const float JumpVelocity = 4.5f;
@@ -57,7 +61,7 @@ public partial class Player : CharacterBody3D
 		}
 
 		if (@event.IsActionPressed("ZoomIn") && _playerCam.SpringLength > MinZoom)
-			_playerCam.SpringLength -= ZoomSensitivity;
+			DialogueManager.ShowDialogueBalloon(_dialogueResource, _dialogueCue);
 		
 		if (@event.IsActionPressed("ZoomOut") && _playerCam.SpringLength < MaxZoom)
 			_playerCam.SpringLength += ZoomSensitivity;
