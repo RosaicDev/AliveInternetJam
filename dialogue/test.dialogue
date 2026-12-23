@@ -1,5 +1,6 @@
 ~ start
 Nathan: [[Hi|Hello|Howdy]], this is some dialogue.
+do Story.WaitForLocation("TestArea")
 Nathan: Here are some choices.
 - Hello
 	Nathan: You picked the first one.

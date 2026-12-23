@@ -3,9 +3,12 @@
 [ext_resource type="Script" uid="uid://qy85cpeud5ts" path="res://scenes/Game.cs" id="1_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://bjovwt7knkqw1" path="res://dialogue/Balloon.tscn" id="1_uwrxv"]
 [ext_resource type="PackedScene" uid="uid://cacasdleyte5m" path="res://scenes/hub.tscn" id="1_yqjtg"]
+[ext_resource type="Resource" uid="uid://c2a4bl8j3mvu1" path="res://dialogue/test.dialogue" id="2_lbhrr"]
 
 [node name="Game" type="Node3D" unique_id=1446663691]
 script = ExtResource("1_lnu2h")
+Dialogue = ExtResource("2_lbhrr")
+DialogueCue = "start"
 
 [node name="Hub" parent="." unique_id=1963591861 instance=ExtResource("1_yqjtg")]
 
