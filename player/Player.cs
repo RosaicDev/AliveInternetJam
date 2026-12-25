@@ -26,6 +26,9 @@ public partial class Player : CharacterBody3D
 	[Export] public float GroundAcceleration = 50.0f;
 	[Export] public float AirAcceleration = 50.0f;
 
+	[Export] private AnimationTree _animationTree;
+	[Export] public float IdleThreshold = 0.05f;
+
 	[Export] private Resource _dialogueResource;
 	[Export] private string _dialogueCue;
  	
@@ -33,6 +36,7 @@ public partial class Player : CharacterBody3D
 	public const float JumpVelocity = 4.5f;
 
 	private PhantomCamera3D _playerCam;
+	private AnimationNodeStateMachinePlayback _animSm;
 	
 	private Vector2 _prevMousePos;
 
@@ -40,6 +44,7 @@ public partial class Player : CharacterBody3D
 	{
 		Input.SetMouseMode(Input.MouseModeEnum.Visible);
 		_playerCam = GetNode<Node3D>("%PlayerCam").AsPhantomCamera3D();
+		_animSm = (AnimationNodeStateMachinePlayback)_animationTree.Get("parameters/Ground/playback");
 	}
 
 	public override void _UnhandledInput(InputEvent @event)
@@ -131,6 +136,14 @@ public partial class Player : CharacterBody3D
 		velocity.X = horizontalVelocity.X;
 		velocity.Z = horizontalVelocity.Z;
 		Velocity = velocity;
+		bool wasOnFloor = IsOnFloor();
 		MoveAndSlide();
+
+		if (wasOnFloor && !IsOnFloor())
+			_animationTree.Set("parameters/Jump/request", (int)AnimationNodeOneShot.OneShotRequest.Fire);
+
+		Vector3 movement = GetRealVelocity();
+		float speed = new Vector2(movement.X, movement.Z).Length();
+		_animSm.Travel(speed > IdleThreshold ? "RunFast" : "Idle1");
 	}
 }
