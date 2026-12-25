@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://btyxs5vrtkk1b" path="res://player/player.tscn" id="1_qssp3"]
 [ext_resource type="Script" uid="uid://bwpehivwcnwvc" path="res://story/StoryTrigger.cs" id="3_w6xti"]
+[ext_resource type="Script" uid="uid://dsn3w3mys1nod" path="res://story/InteractComponent.cs" id="4_7wvbm"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="5_bfqb0"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_d1od2"]
@@ -20,6 +21,13 @@ albedo_texture = SubResource("PlaceholderTexture2D_7wvbm")
 size = Vector3(1, 1.1564941, 1.9619141)
 
 [sub_resource type="BoxMesh" id="BoxMesh_w6xti"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7wvbm"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_7wvbm"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_hlsmc"]
+radius = 6.539611
 
 [node name="Hub" type="Node3D" unique_id=1963591861]
 
@@ -61,3 +69,21 @@ shape = SubResource("BoxShape3D_w6xti")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="TestArea" unique_id=431942509]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5159786, 0)
 mesh = SubResource("BoxMesh_w6xti")
+
+[node name="TestInt" type="Area3D" parent="." unique_id=1110080505 node_paths=PackedStringArray("_range")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8079388, 6.8466883)
+script = ExtResource("4_7wvbm")
+_range = NodePath("Range")
+metadata/_custom_type_script = "uid://dsn3w3mys1nod"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TestInt" unique_id=538618831]
+shape = SubResource("BoxShape3D_7wvbm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TestInt" unique_id=2081336679]
+mesh = SubResource("SphereMesh_7wvbm")
+
+[node name="Range" type="Area3D" parent="TestInt" unique_id=1155909205]
+input_ray_pickable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TestInt/Range" unique_id=724483355]
+shape = SubResource("SphereShape3D_hlsmc")

@@ -8,5 +8,8 @@ Nathan: Here are some choices.
 	Nathan: You picked the second one.
 - Start => start
 - End => END
+Nathan: NOW GRAB THE DAMN SPHERE
+do Story.WaitForInteraction("TestInt")
+Nathan: NICE GRAB
 Nathan: For more information see the online documentation.
 => END
