@@ -11,7 +11,7 @@ public partial class Robot : CharacterBody3D
 	[Export] public float IdleThreshold = 0.05f;
 
 	public const float Speed = 5.0f;
-	public const float JumpVelocity = 4.5f;
+	public const float JumpVelocity = 6.3f;
 
 	private AnimationNodeStateMachinePlayback _animSm;
 
@@ -40,7 +40,7 @@ public partial class Robot : CharacterBody3D
 		// Add the gravity.
 		if (!IsOnFloor())
 		{
-			velocity += GetGravity() * (float)delta;
+			velocity += GetGravity() * 1.5f * (float)delta;
 		}
 
 		// Handle Jump.

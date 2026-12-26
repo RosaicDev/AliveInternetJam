@@ -19,8 +19,6 @@ background_mode = 2
 sky = SubResource("Sky_3wyi3")
 glow_enabled = true
 
-[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_d1od2"]
-
 [sub_resource type="BoxMesh" id="BoxMesh_qssp3"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_w6xti"]
@@ -46,11 +44,6 @@ shadow_enabled = true
 
 [node name="Player" parent="." unique_id=617111590 instance=ExtResource("1_qssp3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.533295, 0, 0)
-
-[node name="Floor" type="StaticBody3D" parent="." unique_id=1888543490]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1300680342]
-shape = SubResource("WorldBoundaryShape3D_d1od2")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=858924970]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7822647, 0.5, -9.811922)
