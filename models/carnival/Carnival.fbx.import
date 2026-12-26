@@ -42,14 +42,6 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "nodes": {
-"PATH:Circle_002": {
-"generate/physics": true,
-"physics/shape_type": 2
-},
-"PATH:Cube": {
-"generate/physics": true,
-"physics/shape_type": 2
-},
 "PATH:Cube_003": {
 "generate/physics": true,
 "physics/shape_type": 2
@@ -74,10 +66,6 @@ _subresources={
 "generate/physics": true,
 "physics/shape_type": 2
 },
-"PATH:Cube_009": {
-"generate/physics": true,
-"physics/shape_type": 2
-},
 "PATH:Cube_012": {
 "generate/physics": true,
 "physics/shape_type": 2
@@ -97,10 +85,6 @@ _subresources={
 "PATH:Cube_017": {
 "generate/physics": true,
 "physics/shape_type": 1
-},
-"PATH:Cube_018": {
-"generate/physics": true,
-"physics/shape_type": 2
 },
 "PATH:Cube_020": {
 "generate/physics": true,
@@ -134,10 +118,6 @@ _subresources={
 "generate/physics": true,
 "physics/shape_type": 2
 },
-"PATH:Cube_029": {
-"generate/physics": true,
-"physics/shape_type": 2
-},
 "PATH:Cube_030": {
 "generate/physics": true,
 "physics/shape_type": 2
@@ -150,15 +130,7 @@ _subresources={
 "generate/physics": true,
 "physics/shape_type": 2
 },
-"PATH:Cylinder_001": {
-"generate/physics": true,
-"physics/shape_type": 2
-},
 "PATH:Cylinder_002": {
-"generate/physics": true,
-"physics/shape_type": 2
-},
-"PATH:Cylinder_003": {
 "generate/physics": true,
 "physics/shape_type": 2
 },
@@ -170,10 +142,6 @@ _subresources={
 "generate/physics": true,
 "physics/shape_type": 2
 },
-"PATH:Cylinder_006": {
-"generate/physics": true,
-"physics/shape_type": 2
-},
 "PATH:Cylinder_010": {
 "generate/physics": true,
 "physics/shape_type": 2
@@ -182,17 +150,15 @@ _subresources={
 "generate/physics": true,
 "physics/shape_type": 2
 },
-"PATH:Cylinder_012": {
-"generate/physics": true,
-"physics/shape_type": 2
-},
 "PATH:Cylinder_013": {
 "generate/physics": true,
 "physics/shape_type": 2
 },
-"PATH:Plane": {
-"generate/physics": true,
-"physics/shape_type": 2
+"PATH:Cylinder_014": {
+"generate/physics": true
+},
+"PATH:GroundFloor": {
+"generate/physics": true
 }
 }
 }
