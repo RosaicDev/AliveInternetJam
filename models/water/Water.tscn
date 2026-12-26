@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://c88aljc6f6ynr"]
+
+[ext_resource type="Shader" uid="uid://x52wd2st0u5t" path="res://Water.gdshader" id="1_ltdiu"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ogwp4"]
+render_priority = 0
+shader = ExtResource("1_ltdiu")
+shader_parameter/WATER_COL = Color(0.36530465, 0.60278165, 0.9955526, 1)
+shader_parameter/WATER2_COL = Color(0.095590554, 0.45169497, 0.96862763, 1)
+shader_parameter/FOAM_COL = Color(0.8125, 0.9609, 0.9648, 1)
+shader_parameter/distortion_speed = 1.0
+shader_parameter/tile = Vector2(14.75, 11.75)
+shader_parameter/wave_speed = 0.1
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_6bnbi"]
+material = SubResource("ShaderMaterial_ogwp4")
+size = Vector2(14.75, 11.75)
+
+[node name="Node3D" type="Node3D" unique_id=1259061485]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=952843194]
+mesh = SubResource("PlaneMesh_6bnbi")
