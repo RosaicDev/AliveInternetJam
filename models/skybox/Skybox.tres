@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bfvbjl480iu83"]
+
+[ext_resource type="Texture2D" uid="uid://clkluyn0syjgi" path="res://models/skybox/CarnivalSky.png" id="1_43k56"]
+
+[resource]
+shading_mode = 0
+albedo_texture = ExtResource("1_43k56")
