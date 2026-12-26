@@ -3,16 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://55ogklopn8xj"
-path.s3tc="res://.godot/imported/Concrete.JPG-fd93aab76608c29d04fd0e74d2848563.s3tc.ctex"
-metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
-}
+valid=false
 
 [deps]
 
 source_file="res://models/carnival/textures/Concrete.JPG"
-dest_files=["res://.godot/imported/Concrete.JPG-fd93aab76608c29d04fd0e74d2848563.s3tc.ctex"]
 
 [params]
 
