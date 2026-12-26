@@ -1,4 +1,5 @@
 using Godot;
+using System.Threading.Tasks;
 
 public partial class Robot : CharacterBody3D
 {
@@ -14,10 +15,32 @@ public partial class Robot : CharacterBody3D
 	public const float JumpVelocity = 6.3f;
 
 	private AnimationNodeStateMachinePlayback _animSm;
+	private AnimationNodeStateMachinePlayback _emotes;
+
+	internal bool Emoting => _animationTree.Get("parameters/Emote/active").AsBool();
+	internal bool Dancing => Emoting && _emotes.GetCurrentNode() == "Dance";
 
 	public override void _Ready()
 	{
 		_animSm = (AnimationNodeStateMachinePlayback)_animationTree.Get("parameters/Ground/playback");
+		_emotes = (AnimationNodeStateMachinePlayback)_animationTree.Get("parameters/Emotes/playback");
+	}
+
+	internal void Emote(string name)
+	{
+		_emotes.Start(name);
+		_animationTree.Set("parameters/Emote/request", (int)AnimationNodeOneShot.OneShotRequest.Fire);
+	}
+
+	protected async Task Wave()
+	{
+		Emote("Wave");
+		await ToSignal(_emotes, AnimationNodeStateMachinePlayback.SignalName.StateFinished);
+	}
+
+	internal void StopEmote()
+	{
+		_animationTree.Set("parameters/Emote/request", (int)AnimationNodeOneShot.OneShotRequest.FadeOut);
 	}
 
 	private void Turn(Vector3 direction, double delta)

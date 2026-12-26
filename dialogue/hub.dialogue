@@ -5,6 +5,7 @@ Player joined the game.
 ~ x_joins
 do X.Join()
 X joined the game. [next=1]
+do X.Greet(Player)
 X: (Greet the player.) [next=3]
 => END
 

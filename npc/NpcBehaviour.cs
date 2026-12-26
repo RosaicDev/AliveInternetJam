@@ -11,7 +11,6 @@ public partial class NpcBehaviour : Area3D
 	private int _jumps;
 	private float _jumpDelay;
 	private Npc _greeting;
-	private bool _reply;
 	private PointOfInterest _place;
 	private PointOfInterest _lastPlace;
 	private Vector3 _spot;
@@ -47,7 +46,13 @@ public partial class NpcBehaviour : Area3D
 	public void Update(Npc npc, float delta)
 	{
 		_timer -= delta;
-		_afkTime -= delta;
+		if (_afkTime > 0)
+		{
+			_afkTime -= delta;
+			if (_afkTime <= 0 && npc.Emoting) npc.StopEmote();
+		}
+		if (npc.Emoting && !npc.Dancing) return;
+
 		_jumpDelay -= delta;
 		if (!npc.Moving || npc.InputDir == Vector2.Zero)
 			_jumps = 0;
@@ -115,6 +120,8 @@ public partial class NpcBehaviour : Area3D
 			_jumps = 0;
 			_afkTime = GD.RandRange(30, 90);
 			_timer = IdleTime(npc);
+			if (!npc.Dancing && npc.IsOnFloor() && GD.Randf() < npc.SitChance)
+				npc.Emote("Sit");
 			return;
 		}
 
@@ -183,7 +190,7 @@ public partial class NpcBehaviour : Area3D
 		{
 			if (body is not Npc other || other == npc || !other.Roaming || !other.Visible) continue;
 			var behaviour = other.Behaviour;
-			if (other.Moving || behaviour._afkTime > 0) continue;
+			if (other.Moving || other.Emoting || behaviour._greeting != null || behaviour._afkTime > 0) continue;
 			if (behaviour._place != null && behaviour._elapsed < behaviour._place.MinStay * other.RestScale) continue;
 			if (GD.Randf() < other.FollowChance) return other;
 		}
@@ -224,7 +231,7 @@ public partial class NpcBehaviour : Area3D
 		_elapsed += delta;
 		if (_greeting != null)
 		{
-			Greet(npc);
+			Greet(npc, delta);
 			return;
 		}
 
@@ -243,56 +250,56 @@ public partial class NpcBehaviour : Area3D
 	{
 		_timer = (float)GD.RandRange(2.0, 5.0);
 		var company = _place.GetCompany(npc);
-		if (company != null && !_inGroup)
+		if (company != null && !_inGroup && company.Behaviour._greeting == null)
 		{
 			_inGroup = true;
 			_stay = Mathf.Max(_stay, (float)GD.RandRange(MinGroupStay, MaxGroupStay) * npc.RestScale);
-			if (_elapsed < company.Behaviour._elapsed)
-				StartGreeting(npc, company);
+			if (npc.Dancing) return;
+
+			float danceChance = company.Dancing ? npc.FollowChance : npc.DanceChance;
+			if (GD.Randf() < danceChance)
+				npc.Emote("Dance");
+			else if (GD.Randf() < npc.SocialChance)
+			{
+				_greeting = company;
+				_timer = (float)GD.RandRange(0.35, 0.9);
+			}
 			return;
 		}
 
-		if (_elapsed > 4 && GD.Randf() < npc.FidgetChance && _place.TryReserve(npc, out var nextSpot))
+		if (_elapsed <= 4) return;
+		if (GD.Randf() < npc.FidgetChance && _place.TryReserve(npc, out var nextSpot))
 		{
 			_spot = nextSpot;
 			_travelTime = 0;
 			npc.RunTo(_spot);
 		}
+		else if (!npc.Dancing && npc.IsOnFloor() && GD.Randf() < npc.DanceChance * 0.15f)
+			npc.Emote("Dance");
 	}
 
-	private void StartGreeting(Npc npc, Npc other, bool reply = false)
+	private void Greet(Npc npc, float delta)
 	{
-		if (npc.Energy < 0.75f || _greeting != null || !npc.IsOnFloor()) return;
-
-		float chance = reply ? npc.JumpChance : npc.JumpChance * npc.SocialChance * 0.75f;
-		if (GD.Randf() >= chance) return;
-
-		_greeting = other;
-		_reply = reply;
-		_jumpDelay = (float)GD.RandRange(0.35, 0.4);
-	}
-
-	private void Greet(Npc npc)
-	{
-		npc.InputDir = Vector2.Zero;
 		if (!IsInstanceValid(_greeting) || _greeting.Moving || _greeting.Behaviour._place != _place || !OverlapsBody(_greeting))
 		{
+			npc.Halt();
 			_greeting = null;
 			return;
 		}
 
 		Vector3 offset = _greeting.GlobalPosition - npc.GlobalPosition;
 		offset.Y = 0;
-		float facing = -npc.GlobalBasis.Z.Dot(offset.Normalized());
-		if (_jumpDelay > 0.2f && facing < 0.98f && offset.Length() > 1.7f)
-			npc.StepTowards(offset);
-
-		if (_jumpDelay > 0) return;
-		if (facing > 0.8f)
+		if (_timer > 0 && offset.Length() > 1.5f)
 		{
-			npc.Jump();
-			if (!_reply) _greeting.Behaviour.StartGreeting(_greeting, npc, true);
+			npc.AdjustFacing(offset, delta);
+			return;
 		}
+
+		npc.Halt();
+		if (npc.Velocity.Length() > npc.IdleThreshold) return;
 		_greeting = null;
+		if (!npc.IsOnFloor() || -npc.GlobalBasis.Z.Dot(offset.Normalized()) < 0.7f) return;
+		if (GD.Randf() < npc.JumpChance) npc.Jump();
+		else npc.Emote("Wave");
 	}
 }

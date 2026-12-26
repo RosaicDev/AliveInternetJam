@@ -10,6 +10,7 @@ public partial class Npc : Robot
 	[Export] public float MouseSpeed = 5.0f;
 	[Export] public float WaitDistance = 10.0f;
 	[Export] public float ResumeDistance = 6.0f;
+	[Export] public float GreetingDistance = 2.0f;
 
 	[ExportGroup("Behaviour")]
 	[Export] public bool Roaming = true;
@@ -21,8 +22,10 @@ public partial class Npc : Robot
 	[Export(PropertyHint.Range, "0,1,0.01")] public float JumpChance = 0.35f;
 	[Export(PropertyHint.Range, "0,1,0.01")] public float FidgetChance = 0.2f;
 	[Export(PropertyHint.Range, "0,1,0.01")] public float SocialChance = 0.4f;
+	[Export(PropertyHint.Range, "0,1,0.01")] public float DanceChance = 0.35f;
 	[Export(PropertyHint.Range, "0,1,0.01")] public float DistractionChance = 0.15f;
 	[Export(PropertyHint.Range, "0,1,0.01")] public float AfkChance = 0.05f;
+	[Export(PropertyHint.Range, "0,1,0.01")] public float SitChance = 0.5f;
 
 	internal Node3D PointsOfInterest => _pointsOfInterest;
 	internal NpcBehaviour Behaviour => _behaviour;
@@ -35,6 +38,7 @@ public partial class Npc : Robot
 	private float _lookOffset;
 	private float _keyTimer;
 	private float _tapTimer;
+	private float _followDelay;
 	private bool _jump;
 	private Node3D _target;
 	private Node3D _lookAt;
@@ -96,6 +100,7 @@ public partial class Npc : Robot
 	public void Stop()
 	{
 		Roaming = false;
+		if (Emoting) StopEmote();
 		_behaviour.Reset(this);
 		_jump = false;
 		Halt();
@@ -107,38 +112,78 @@ public partial class Npc : Robot
 		_lookAt = target;
 	}
 
-	internal void StepTowards(Vector3 direction)
+	public async Task Greet(Node3D player)
+	{
+		bool waved = false;
+		while (IsInsideTree() && CanProcess())
+		{
+			Vector3 offset = player.GlobalPosition - GlobalPosition;
+			offset.Y = 0;
+			if (offset.Length() > GreetingDistance + 0.5f)
+			{
+				await MoveTo(player);
+				continue;
+			}
+
+			if (Velocity.Length() > IdleThreshold || InputDir != Vector2.Zero || -GlobalBasis.Z.Dot(offset.Normalized()) < 0.9f)
+			{
+				if (_lookAt != player) Face(player);
+				await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+				continue;
+			}
+
+			Halt();
+			if (waved) break;
+			await Wave();
+			waved = true;
+		}
+
+		if (IsInsideTree() && CanProcess() && GD.Randf() < FollowChance)
+		{
+			_lookAt = player;
+			_followDelay = (float)GD.RandRange(MinIdleTime, MaxIdleTime);
+		}
+	}
+
+	private void StepTowards(Vector3 direction)
 	{
 		_cameraRotation = Mathf.Atan2(-direction.X, -direction.Z);
 		InputDir = Vector2.Up;
 	}
 
-	private void AdjustFacing(float delta)
+	private void FollowPlayer(float delta)
 	{
-		_tapTimer -= delta;
-		if (InputDir != Vector2.Zero && _tapTimer <= 0)
-		{
-			InputDir = Vector2.Zero;
-			_tapTimer = (float)GD.RandRange(0.04, 0.1);
-		}
-		if (_tapTimer > 0 || !IsOnFloor() || _jump) return;
+		_followDelay -= delta;
+		if (_followDelay > 0) return;
 
 		Vector3 offset = _lookAt.GlobalPosition - GlobalPosition;
+		offset.Y = 0;
+		Halt();
+		if (offset.Length() > GreetingDistance + 1)
+			RunTo(GlobalPosition + offset.LimitLength(GreetingDistance));
+	}
+
+	internal void AdjustFacing(Vector3 offset, float delta)
+	{
+		_tapTimer -= delta;
+		if (_tapTimer > 0 || !IsOnFloor() || _jump) return;
+		if (InputDir != Vector2.Zero)
+		{
+			InputDir = Vector2.Zero;
+			_tapTimer = (float)GD.RandRange(0.1, 0.25);
+			return;
+		}
+
 		if (offset.X == 0 && offset.Z == 0) return;
 		float yaw = Mathf.Atan2(-offset.X, -offset.Z);
 		float angle = Mathf.Abs(Mathf.AngleDifference(Rotation.Y, yaw));
-		if (angle < 0.25f) return;
+		if (angle < 0.4f) return;
 
 		Vector3 local = offset.Rotated(Vector3.Up, -_cameraRotation);
 		InputDir = new Vector2(local.X, local.Z).Normalized().Round();
-		if (InputDir == Vector2.Up || angle < 0.6f)
-		{
-			_cameraRotation = yaw;
-			InputDir = Vector2.Up;
-		}
+		if (InputDir == Vector2.Up || angle < 0.6f) StepTowards(offset);
 
-		if (angle > 0.6f && offset.Length() > 1.8f)
-			_tapTimer = (float)GD.RandRange(0.01, 0.026);
+		_tapTimer = (float)GD.RandRange(0.06, 0.13);
 	}
 
 	public Task<bool> MoveTo(Node3D target)
@@ -163,7 +208,7 @@ public partial class Npc : Robot
 	{
 		_target = target;
 		_follower = companion;
-		_agent.TargetDesiredDistance = target is Robot ? 2.0f : 0.6f;
+		_agent.TargetDesiredDistance = target is Robot ? GreetingDistance : 0.6f;
 		_agent.TargetPosition = position;
 		_lastPosition = GlobalPosition;
 		_stuckTime = 0;
@@ -177,6 +222,7 @@ public partial class Npc : Robot
 		Moving = false;
 		InputDir = Vector2.Zero;
 		_tapTimer = 0;
+		_followDelay = 0;
 		_look = 0;
 		_lookOffset = 0;
 		_lookAt = null;
@@ -267,7 +313,7 @@ public partial class Npc : Robot
 			return;
 		}
 
-		if (!Roaming || _agent.DistanceToTarget() < 2.0f)
+		if ((!Roaming && _target is not Player) || _agent.DistanceToTarget() < 2.0f)
 		{
 			StepTowards(direction);
 			return;
@@ -293,10 +339,12 @@ public partial class Npc : Robot
 			Navigate((float)delta);
 		else if (_lookAt != null)
 		{
-			if (IsInstanceValid(_lookAt)) AdjustFacing((float)delta);
-			else Halt();
+			if (!IsInstanceValid(_lookAt)) Halt();
+			else if (_followDelay > 0) FollowPlayer((float)delta);
+			else AdjustFacing(_lookAt.GlobalPosition - GlobalPosition, (float)delta);
 		}
 
+		if (InputDir != Vector2.Zero && Dancing) StopEmote();
 		Move(InputDir, _cameraRotation, _jump, delta);
 		_jump = false;
 	}
