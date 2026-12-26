@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://kers8htfm8d"]
+
+[ext_resource type="Script" uid="uid://co1ncdjbmpi2i" path="res://npc/Npc.cs" id="1_3i1kj"]
+[ext_resource type="PackedScene" uid="uid://c6yu0jy1lvrwb" path="res://models/robot/Robot.fbx" id="2_o6cys"]
+[ext_resource type="AnimationNodeBlendTree" uid="uid://bga5u64hlar2h" path="res://player/robot_animations.tres" id="3_ldo70"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fnhme"]
+
+[node name="Npc" type="CharacterBody3D" unique_id=1278393393 node_paths=PackedStringArray("_animationTree")]
+script = ExtResource("1_3i1kj")
+_animationTree = NodePath("Robot/AnimationTree")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=484914219]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_fnhme")
+
+[node name="Robot" parent="." unique_id=396463528 instance=ExtResource("2_o6cys")]
+transform = Transform3D(-1.18, 0, -1.03158875e-07, 0, 1.18, 0, 1.03158875e-07, 0, -1.18, 0, 0, 0)
+
+[node name="Skeleton3D" parent="Robot/root_003" parent_id_path=PackedInt32Array(396463528, 1505783692) index="0" unique_id=1599420638]
+bones/0/position = Vector3(-1.5446623e-05, 2.69413e-05, -1.2674414e-05)
+bones/0/rotation = Quaternion(-0.6722864, 0.070046395, 0.21913803, 0.70363563)
+bones/3/position = Vector3(-5.5337614e-07, 1.9347069, 3.5920257e-07)
+bones/3/rotation = Quaternion(0.7064338, 0.7064338, 0.030843468, 0.030843657)
+bones/4/position = Vector3(0.010950314, 0.3006627, 0.0019026436)
+bones/4/rotation = Quaternion(-0.04743759, 0.0033237403, 0.9964709, 0.069169044)
+bones/5/rotation = Quaternion(3.7695374e-06, -0.00046641697, -0.001878835, 0.9999982)
+bones/6/rotation = Quaternion(-0.0013664071, -0.071660094, 0.064222544, 0.99535847)
+bones/7/rotation = Quaternion(-4.407775e-08, -8.7311436e-11, -6.984918e-10, 1)
+bones/8/rotation = Quaternion(-0.08250865, 0.36578083, -0.02803638, 0.9266125)
+bones/9/rotation = Quaternion(1.2597506e-10, 0.38377133, 1.6123236e-06, 0.9234282)
+bones/10/rotation = Quaternion(-0.017426064, 1.8298959e-05, 9.4663825e-12, 0.99984825)
+bones/11/rotation = Quaternion(-2.1281834e-09, 0.026681276, -2.6470043e-10, 0.999644)
+bones/12/rotation = Quaternion(1.8594607e-09, -1.2836327e-05, -5.6814026e-11, 1)
+bones/13/rotation = Quaternion(0.060964353, -0.019346455, 0.0020735865, 0.9979504)
+bones/14/rotation = Quaternion(0.43888798, 0.54229623, 0.55676246, 0.4508965)
+bones/15/rotation = Quaternion(-2.593637e-05, 0.31274608, 0.008463679, 0.9497991)
+bones/16/rotation = Quaternion(1.1190425e-08, 0.24165006, 0.0064137075, 0.97034234)
+bones/17/rotation = Quaternion(-0.015203107, 0.11292956, -0.112718545, 0.9870716)
+bones/18/rotation = Quaternion(-2.687824e-06, -0.0022156227, -0.0001099029, 0.9999976)
+bones/19/scale = Vector3(0.9999999, 0.9999998, 0.99999994)
+bones/20/rotation = Quaternion(0.438888, -0.54229623, 0.55676246, -0.45089647)
+bones/21/rotation = Quaternion(2.1843507e-05, 0.28868034, -0.007825543, 0.9573935)
+bones/22/rotation = Quaternion(-6.708434e-09, 0.18858606, -0.005005321, 0.982044)
+bones/23/rotation = Quaternion(0.0150979385, 0.20062768, 0.06912779, 0.977109)
+bones/24/rotation = Quaternion(-1.412086e-06, -0.0022172758, 8.8860315e-06, 0.99999756)
+bones/25/rotation = Quaternion(-4.6804067e-07, 0.005546244, -0.00014721567, 0.9999846)
+bones/25/scale = Vector3(0.9999997, 0.99999976, 1)
+bones/26/position = Vector3(0.010950932, -0.30066282, 0.001902634)
+bones/26/rotation = Quaternion(-0.047454346, -0.0027426267, 0.99727106, -0.056490548)
+bones/27/rotation = Quaternion(-3.7769864e-06, -0.00046641807, 0.0018788426, 0.9999982)
+bones/28/rotation = Quaternion(0.001082927, -0.07174719, -0.05078634, 0.99612856)
+bones/29/rotation = Quaternion(4.102185e-08, -2.5902405e-09, 1.3969838e-09, 1)
+bones/30/rotation = Quaternion(-6.7372107e-06, 0.36825794, 7.7673724e-07, 0.9297237)
+bones/31/rotation = Quaternion(1.3869341e-09, 0.38377133, -1.6150966e-06, 0.9234282)
+
+[node name="AnimationTree" type="AnimationTree" parent="Robot" unique_id=1915562909]
+callback_mode_process = 0
+tree_root = ExtResource("3_ldo70")
+advance_expression_base_node = NodePath("../..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/Jump/active = false
+parameters/Jump/internal_active = false
+parameters/Jump/request = 0
+parameters/Jump/observer = null
+
+[editable path="Robot"]

@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_qjkh3"]
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="4_g6k8r"]
 [ext_resource type="PackedScene" uid="uid://c6yu0jy1lvrwb" path="res://models/robot/Robot.fbx" id="6_g6k8r"]
+[ext_resource type="AnimationNodeBlendTree" uid="uid://bga5u64hlar2h" path="res://player/robot_animations.tres" id="7_boad6"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g1dw6"]
 
@@ -24,92 +25,6 @@ script = ExtResource("3_qjkh3")
 script = ExtResource("4_g6k8r")
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_d1od2"]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_g6k8r"]
-animation = &"FinalJump"
-use_custom_timeline = true
-timeline_length = 0.92
-stretch_time_scale = true
-start_offset = 0.0
-loop_mode = 0
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rgyib"]
-animation = &"Land"
-use_custom_timeline = true
-timeline_length = 0.2
-stretch_time_scale = true
-start_offset = 0.0
-loop_mode = 0
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8t03j"]
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2ieo8"]
-xfade_time = 0.05
-advance_mode = 2
-advance_expression = "is_on_floor()"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ebec5"]
-switch_mode = 2
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_yllr7"]
-states/End/position = Vector2(760, 140)
-states/Jump/node = SubResource("AnimationNodeAnimation_g6k8r")
-states/Jump/position = Vector2(340, 140)
-states/Land/node = SubResource("AnimationNodeAnimation_rgyib")
-states/Land/position = Vector2(560, 140)
-states/Start/position = Vector2(140, 140)
-transitions = ["Start", "Jump", SubResource("AnimationNodeStateMachineTransition_8t03j"), "Jump", "Land", SubResource("AnimationNodeStateMachineTransition_2ieo8"), "Land", "End", SubResource("AnimationNodeStateMachineTransition_ebec5")]
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_boad6"]
-animation = &"Idle1"
-use_custom_timeline = true
-timeline_length = 3.3333333333333335
-stretch_time_scale = true
-start_offset = 0.0
-loop_mode = 1
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_kb6p2"]
-animation = &"RunFast"
-use_custom_timeline = true
-timeline_length = 0.4
-stretch_time_scale = true
-start_offset = 0.0
-loop_mode = 1
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hg6s5"]
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wodsf"]
-xfade_time = 0.09
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_32hag"]
-xfade_time = 0.12
-
-[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_8t03j"]
-states/End/position = Vector2(875, 100)
-states/Idle1/node = SubResource("AnimationNodeAnimation_boad6")
-states/Idle1/position = Vector2(385.33334, 99.77778)
-states/RunFast/node = SubResource("AnimationNodeAnimation_kb6p2")
-states/RunFast/position = Vector2(630, 100)
-states/Start/position = Vector2(184, 101.38271)
-transitions = ["Start", "Idle1", SubResource("AnimationNodeStateMachineTransition_hg6s5"), "Idle1", "RunFast", SubResource("AnimationNodeStateMachineTransition_wodsf"), "RunFast", "Idle1", SubResource("AnimationNodeStateMachineTransition_32hag")]
-
-[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_g6k8r"]
-fadein_time = 0.07
-fadeout_time = 0.1
-
-[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_rgyib"]
-graph_offset = Vector2(-560.6667, -165)
-nodes/output/position = Vector2(325, 20)
-nodes/Ground/node = SubResource("AnimationNodeStateMachine_8t03j")
-nodes/Ground/position = Vector2(-260, 20)
-nodes/Jump/node = SubResource("AnimationNodeOneShot_g6k8r")
-nodes/Jump/position = Vector2(25, 20)
-nodes/Air/node = SubResource("AnimationNodeStateMachine_yllr7")
-nodes/Air/position = Vector2(-260, 220)
-node_connections = [&"output", 0, &"Jump", &"Jump", 0, &"Ground", &"Jump", 1, &"Air"]
 
 [node name="Player" type="CharacterBody3D" unique_id=617111590 node_paths=PackedStringArray("_animationTree")]
 script = ExtResource("1_oul6g")
@@ -158,7 +73,7 @@ metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 [node name="Robot" parent="." unique_id=1965654031 instance=ExtResource("6_g6k8r")]
 transform = Transform3D(-1.18, 0, -1.03158875e-07, 0, 1.18, 0, 1.03158875e-07, 0, -1.18, 0, 0, 0)
 
-[node name="Skeleton3D" parent="Robot/root_003" parent_id_path=PackedInt32Array(1965654031, 1679187084) index="0" unique_id=708911769]
+[node name="Skeleton3D" parent="Robot/root_003" parent_id_path=PackedInt32Array(1965654031, 1679187084) index="0" unique_id=1599420638]
 bones/0/position = Vector3(-1.5446623e-05, -0.0012711585, -1.2674414e-05)
 bones/0/rotation = Quaternion(-0.6722864, 0.070046395, 0.21913803, 0.70363563)
 bones/3/position = Vector3(-5.5337614e-07, 1.9325116, 3.5920257e-07)
@@ -197,7 +112,7 @@ bones/31/rotation = Quaternion(1.3869341e-09, 0.38377133, -1.6150966e-06, 0.9234
 
 [node name="AnimationTree" type="AnimationTree" parent="Robot" unique_id=1082980314]
 callback_mode_process = 0
-tree_root = SubResource("AnimationNodeBlendTree_rgyib")
+tree_root = ExtResource("7_boad6")
 advance_expression_base_node = NodePath("../..")
 anim_player = NodePath("../AnimationPlayer")
 parameters/Jump/active = false

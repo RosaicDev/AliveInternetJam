@@ -4,16 +4,22 @@
 [ext_resource type="Script" uid="uid://bwpehivwcnwvc" path="res://story/StoryTrigger.cs" id="3_w6xti"]
 [ext_resource type="Script" uid="uid://dsn3w3mys1nod" path="res://story/InteractComponent.cs" id="4_7wvbm"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="5_bfqb0"]
+[ext_resource type="PackedScene" uid="uid://kers8htfm8d" path="res://npc/npc.tscn" id="5_hlsmc"]
+[ext_resource type="PackedScene" uid="uid://bu4dpdxaeh8g3" path="res://models/carnival/Carnival.fbx" id="6_hlsmc"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hlsmc"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_3wyi3"]
+sky_material = SubResource("ProceduralSkyMaterial_hlsmc")
+
+[sub_resource type="Environment" id="Environment_441x5"]
+background_mode = 2
+sky = SubResource("Sky_3wyi3")
+glow_enabled = true
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_d1od2"]
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_d1od2"]
-size = Vector2(50, 50)
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_7wvbm"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oul6g"]
-albedo_texture = SubResource("PlaceholderTexture2D_7wvbm")
 
 [sub_resource type="BoxMesh" id="BoxMesh_qssp3"]
 
@@ -31,16 +37,20 @@ radius = 6.539611
 
 [node name="Hub" type="Node3D" unique_id=1963591861]
 
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1365348768]
+environment = SubResource("Environment_441x5")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=66868565]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
 [node name="Player" parent="." unique_id=617111590 instance=ExtResource("1_qssp3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.533295, 0, 0)
 
 [node name="Floor" type="StaticBody3D" parent="." unique_id=1888543490]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1300680342]
 shape = SubResource("WorldBoundaryShape3D_d1od2")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1392820242]
-mesh = SubResource("PlaneMesh_d1od2")
-surface_material_override/0 = SubResource("StandardMaterial3D_oul6g")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=858924970]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7822647, 0.5, -9.811922)
@@ -48,7 +58,7 @@ mesh = SubResource("BoxMesh_qssp3")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1876724975]
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 0.9819741, 0.18901543, 0, -0.18901543, 0.9819741, 0, 2.474, 4.551)
+transform = Transform3D(1, 0, 0, 0, 0.9819741, 0.18901543, 0, -0.18901543, 0.9819741, 23.533295, 2.474, 4.551)
 top_level = true
 
 [node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=389504987]
@@ -87,3 +97,9 @@ input_ray_pickable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TestInt/Range" unique_id=724483355]
 shape = SubResource("SphereShape3D_hlsmc")
+
+[node name="X" parent="." unique_id=1278393393 instance=ExtResource("5_hlsmc")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.5, 0, 19.393644)
+
+[node name="Carnival" parent="." unique_id=1319390276 instance=ExtResource("6_hlsmc")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)

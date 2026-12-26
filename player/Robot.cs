@@ -1,0 +1,85 @@
+using Godot;
+
+public partial class Robot : CharacterBody3D
+{
+	[Export] public float TurnSpeed = 6.0f;
+
+	[Export] public float GroundAcceleration = 50.0f;
+	[Export] public float AirAcceleration = 50.0f;
+
+	[Export] private AnimationTree _animationTree;
+	[Export] public float IdleThreshold = 0.05f;
+
+	public const float Speed = 5.0f;
+	public const float JumpVelocity = 4.5f;
+
+	private AnimationNodeStateMachinePlayback _animSm;
+
+	public override void _Ready()
+	{
+		_animSm = (AnimationNodeStateMachinePlayback)_animationTree.Get("parameters/Ground/playback");
+	}
+
+	protected void Turn(Vector3 direction, double delta)
+	{
+		if (direction == Vector3.Zero) return;
+
+		float targetYaw = Mathf.Atan2(-direction.X, -direction.Z);
+		float nextYaw = Mathf.RotateToward(
+			Rotation.Y,
+			targetYaw,
+			TurnSpeed * (float)delta
+		);
+		Rotation = new Vector3(0, nextYaw, 0);
+	}
+
+	protected void Move(Vector3 direction, bool jump, double delta)
+	{
+		Vector3 velocity = Velocity;
+
+		// Add the gravity.
+		if (!IsOnFloor())
+		{
+			velocity += GetGravity() * (float)delta;
+		}
+
+		// Handle Jump.
+		if (jump && IsOnFloor())
+		{
+			velocity.Y = JumpVelocity;
+		}
+
+		Turn(direction, delta);
+
+		Vector3 targetVelocity = direction * Speed;
+		Vector3 horizontalVelocity = new Vector3(velocity.X, 0.0f, velocity.Z);
+
+		// move ground accel
+		if (IsOnFloor())
+		{
+			horizontalVelocity = horizontalVelocity.MoveToward(
+				targetVelocity,
+				GroundAcceleration * (float)delta
+			);
+		} else if (direction != Vector3.Zero)
+		{
+			horizontalVelocity = horizontalVelocity.MoveToward(
+				targetVelocity,
+				AirAcceleration * (float)delta
+			);
+		}
+
+		velocity.X = horizontalVelocity.X;
+		velocity.Z = horizontalVelocity.Z;
+		Velocity = velocity;
+		bool wasOnFloor = IsOnFloor();
+		MoveAndSlide();
+
+		if (wasOnFloor && !IsOnFloor())
+			_animationTree.Set("parameters/Jump/request", (int)AnimationNodeOneShot.OneShotRequest.Fire);
+
+		Vector3 movement = GetRealVelocity();
+		float speed = new Vector2(movement.X, movement.Z).Length();
+		_animSm.Travel(speed > IdleThreshold ? "RunFast" : "Idle1");
+	}
+}

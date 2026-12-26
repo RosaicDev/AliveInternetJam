@@ -1,0 +1,87 @@
+[gd_resource type="AnimationNodeBlendTree" format=3 uid="uid://bga5u64hlar2h"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_g6k8r"]
+animation = &"FinalJump"
+use_custom_timeline = true
+timeline_length = 0.92
+stretch_time_scale = true
+start_offset = 0.0
+loop_mode = 0
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rgyib"]
+animation = &"Land"
+use_custom_timeline = true
+timeline_length = 0.2
+stretch_time_scale = true
+start_offset = 0.0
+loop_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8t03j"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2ieo8"]
+xfade_time = 0.05
+advance_mode = 2
+advance_expression = "is_on_floor()"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ebec5"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_yllr7"]
+states/End/position = Vector2(760, 140)
+states/Jump/node = SubResource("AnimationNodeAnimation_g6k8r")
+states/Jump/position = Vector2(340, 140)
+states/Land/node = SubResource("AnimationNodeAnimation_rgyib")
+states/Land/position = Vector2(560, 140)
+states/Start/position = Vector2(140, 140)
+transitions = ["Start", "Jump", SubResource("AnimationNodeStateMachineTransition_8t03j"), "Jump", "Land", SubResource("AnimationNodeStateMachineTransition_2ieo8"), "Land", "End", SubResource("AnimationNodeStateMachineTransition_ebec5")]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_boad6"]
+animation = &"Idle1"
+use_custom_timeline = true
+timeline_length = 3.3333333333333335
+stretch_time_scale = true
+start_offset = 0.0
+loop_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_kb6p2"]
+animation = &"RunFast"
+use_custom_timeline = true
+timeline_length = 0.4
+stretch_time_scale = true
+start_offset = 0.0
+loop_mode = 1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hg6s5"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wodsf"]
+xfade_time = 0.09
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_32hag"]
+xfade_time = 0.12
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_8t03j"]
+states/End/position = Vector2(875, 100)
+states/Idle1/node = SubResource("AnimationNodeAnimation_boad6")
+states/Idle1/position = Vector2(385.33334, 99.77778)
+states/RunFast/node = SubResource("AnimationNodeAnimation_kb6p2")
+states/RunFast/position = Vector2(630, 100)
+states/Start/position = Vector2(184, 101.38271)
+transitions = ["Start", "Idle1", SubResource("AnimationNodeStateMachineTransition_hg6s5"), "Idle1", "RunFast", SubResource("AnimationNodeStateMachineTransition_wodsf"), "RunFast", "Idle1", SubResource("AnimationNodeStateMachineTransition_32hag")]
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_g6k8r"]
+fadein_time = 0.07
+fadeout_time = 0.1
+
+[resource]
+graph_offset = Vector2(-330.50613, -49.781025)
+nodes/output/position = Vector2(325, 20)
+nodes/Ground/node = SubResource("AnimationNodeStateMachine_8t03j")
+nodes/Ground/position = Vector2(-260, 20)
+nodes/Jump/node = SubResource("AnimationNodeOneShot_g6k8r")
+nodes/Jump/position = Vector2(25, 20)
+nodes/Air/node = SubResource("AnimationNodeStateMachine_yllr7")
+nodes/Air/position = Vector2(-260, 220)
+node_connections = [&"output", 0, &"Jump", &"Jump", 0, &"Ground", &"Jump", 1, &"Air"]
