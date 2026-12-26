@@ -6,6 +6,8 @@
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="5_bfqb0"]
 [ext_resource type="PackedScene" uid="uid://kers8htfm8d" path="res://npc/npc.tscn" id="5_hlsmc"]
 [ext_resource type="PackedScene" uid="uid://bu4dpdxaeh8g3" path="res://models/carnival/Carnival.fbx" id="6_hlsmc"]
+[ext_resource type="NavigationMesh" uid="uid://b4caj87edjfml" path="res://scenes/hub_navigation.tres" id="7_3wyi3"]
+[ext_resource type="Script" uid="uid://dafk4a8s4jljq" path="res://npc/PointOfInterest.cs" id="8_441x5"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hlsmc"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -32,6 +34,162 @@ size = Vector3(1, 1.1564941, 1.9619141)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_hlsmc"]
 radius = 6.539611
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_441x5"]
+resource_name = "BaseBody"
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.5921569, 0.32941177, 0.77254903, 1)
+emission_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2hkft"]
+resource_name = "HatColor"
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.5921569, 0.32941177, 0.77254903, 1)
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.0
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_441x5"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4oyfp"]
+resource_name = "BaseBody"
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.2784314, 0.50980395, 0.972549, 1)
+emission_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lcd1r"]
+resource_name = "HatColor"
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.2784314, 0.50980395, 0.972549, 1)
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s6eg2"]
+resource_name = "BaseBody"
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.13333334, 0.67058825, 0.5294118, 1)
+emission_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glsmu"]
+resource_name = "HatColor"
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.13333334, 0.67058825, 0.5294118, 1)
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_phvbg"]
+resource_name = "BaseBody"
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.8862745, 0.41960785, 0.26666668, 1)
+emission_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3q32m"]
+resource_name = "HatColor"
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.9882353, 0.8352941, 0.3019608, 1)
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8hrlh"]
+resource_name = "BaseBody"
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.101960786, 0.62352943, 0.6627451, 1)
+emission_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5ox4q"]
+resource_name = "HatColor"
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.42352942, 0.2901961, 0.80784315, 1)
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mw5nc"]
+resource_name = "BaseBody"
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.9019608, 0.6392157, 0.16862746, 1)
+emission_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7t3s2"]
+resource_name = "HatColor"
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.14509805, 0.17254902, 0.28627452, 1)
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7n2o6"]
+resource_name = "BaseBody"
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.85490197, 0.32156864, 0.54901963, 1)
+emission_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rtbv5"]
+resource_name = "HatColor"
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 0.7764706, 0.2901961, 1)
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qrwm6"]
+resource_name = "BaseBody"
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 0.53333336, 0.38431373, 1)
+emission_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0vypl"]
+resource_name = "HatColor"
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.9843137, 0.38039216, 0.6431373, 1)
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fm13a"]
+resource_name = "BaseBody"
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.31764707, 0.38039216, 0.6313726, 1)
+emission_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tmir4"]
+resource_name = "HatColor"
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.33333334, 0.8901961, 0.9137255, 1)
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bb8k7"]
+resource_name = "BaseBody"
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.38039216, 0.6392157, 0.25490198, 1)
+emission_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trb2f"]
+resource_name = "HatColor"
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 0.6117647, 0, 1)
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8rcoo"]
+resource_name = "BaseBody"
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.7372549, 0.47843137, 0.8862745, 1)
+emission_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jjmck"]
+resource_name = "HatColor"
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.23529412, 0.23137255, 0.4627451, 1)
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.0
 
 [node name="Hub" type="Node3D" unique_id=1963591861]
 
@@ -92,7 +250,305 @@ input_ray_pickable = false
 shape = SubResource("SphereShape3D_hlsmc")
 
 [node name="X" parent="." unique_id=1278393393 instance=ExtResource("5_hlsmc")]
+process_mode = 4
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.5, 0, 19.393644)
+visible = false
+Roaming = false
 
-[node name="Carnival" parent="." unique_id=1319390276 instance=ExtResource("6_hlsmc")]
+[node name="Cube_009" parent="X/Robot/root_003/Skeleton3D" parent_id_path=PackedInt32Array(1278393393, 396463528, 1599420638) index="0" unique_id=1448632509]
+surface_material_override/0 = SubResource("StandardMaterial3D_441x5")
+surface_material_override/7 = SubResource("StandardMaterial3D_2hkft")
+
+[node name="Carnival" parent="." unique_id=1319390276 groups=["walkable"] instance=ExtResource("6_hlsmc")]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1496595953]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=262645363]
+shape = SubResource("WorldBoundaryShape3D_441x5")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1626315075]
+navigation_mesh = ExtResource("7_3wyi3")
+
+[node name="NPC1" parent="." unique_id=1056125833 node_paths=PackedStringArray("_pointsOfInterest") instance=ExtResource("5_hlsmc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -7)
+_pointsOfInterest = NodePath("../PointsOfInterest")
+MouseSpeed = 7.0
+Energy = 1.0
+VisitChance = 0.95
+FollowChance = 0.74
+MaxIdleTime = 2.25
+JumpChance = 0.68
+FidgetChance = 0.35
+SocialChance = 0.86
+AfkChance = 0.01
+
+[node name="Skeleton3D" parent="NPC1/Robot/root_003" parent_id_path=PackedInt32Array(1056125833, 396463528, 1505783692) index="0" unique_id=1599420638]
+bones/0/position = Vector3(-1.5446623e-05, -0.00566411, -1.2674414e-05)
+bones/3/position = Vector3(-5.5337614e-07, 1.9290428, 3.5920257e-07)
+bones/4/rotation = Quaternion(-0.053756524, 0.0032001794, 0.9957876, 0.0742093)
+bones/6/rotation = Quaternion(-0.0006019498, -0.0840998, 0.07404061, 0.9937026)
+bones/8/rotation = Quaternion(-0.0817499, 0.37363034, -0.030739391, 0.9234568)
+bones/10/rotation = Quaternion(-0.011032473, 0.004642511, 3.933758e-11, 0.99992836)
+bones/12/rotation = Quaternion(1.8593307e-09, -0.002220921, -5.2708043e-11, 0.9999976)
+bones/13/rotation = Quaternion(0.054600295, -0.01354036, 0.002320114, 0.9984138)
+bones/15/rotation = Quaternion(-2.5288686e-05, 0.30829394, 0.008345798, 0.95125455)
+bones/17/rotation = Quaternion(-0.014914802, 0.10769387, -0.11482355, 0.9874184)
+bones/18/rotation = Quaternion(-0.00021287054, -0.0021616896, -0.00410133, 0.9999893)
+bones/21/rotation = Quaternion(2.101332e-05, 0.28294823, -0.007673815, 0.9591046)
+bones/23/rotation = Quaternion(0.015379024, 0.19784573, 0.071255155, 0.977519)
+bones/24/rotation = Quaternion(-9.915567e-05, -0.0022840903, -0.0034608324, 0.9999914)
+bones/26/rotation = Quaternion(-0.05381554, -0.0025831424, 0.99675995, -0.059722915)
+bones/28/rotation = Quaternion(0.0003957405, -0.084234186, -0.057287116, 0.9947979)
+bones/30/rotation = Quaternion(-0.00024566246, 0.3756428, 0.0011173252, 0.9267639)
+
+[node name="Cube_009" parent="NPC1/Robot/root_003/Skeleton3D" index="0" unique_id=1448632509]
+surface_material_override/0 = SubResource("StandardMaterial3D_4oyfp")
+surface_material_override/7 = SubResource("StandardMaterial3D_lcd1r")
+
+[node name="NPC2" parent="." unique_id=1919693161 node_paths=PackedStringArray("_pointsOfInterest") instance=ExtResource("5_hlsmc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, -9)
+_pointsOfInterest = NodePath("../PointsOfInterest")
+MouseSpeed = 3.8
+Energy = 0.32
+VisitChance = 0.95
+FollowChance = 0.84
+MaxIdleTime = 6
+JumpChance = 0.14
+FidgetChance = 0.1
+SocialChance = 0.56
+DistractionChance = 0.05
+
+[node name="Skeleton3D" parent="NPC2/Robot/root_003" parent_id_path=PackedInt32Array(1919693161, 396463528, 1505783692) index="0" unique_id=1599420638]
+bones/0/position = Vector3(-1.5446623e-05, -0.00566411, -1.2674414e-05)
+bones/3/position = Vector3(-5.5337614e-07, 1.9290428, 3.5920257e-07)
+bones/4/rotation = Quaternion(-0.053756524, 0.0032001794, 0.9957876, 0.0742093)
+bones/6/rotation = Quaternion(-0.0006019498, -0.0840998, 0.07404061, 0.9937026)
+bones/8/rotation = Quaternion(-0.0817499, 0.37363034, -0.030739391, 0.9234568)
+bones/10/rotation = Quaternion(-0.011032473, 0.004642511, 3.933758e-11, 0.99992836)
+bones/12/rotation = Quaternion(1.8593307e-09, -0.002220921, -5.2708043e-11, 0.9999976)
+bones/13/rotation = Quaternion(0.054600295, -0.01354036, 0.002320114, 0.9984138)
+bones/15/rotation = Quaternion(-2.5288686e-05, 0.30829394, 0.008345798, 0.95125455)
+bones/17/rotation = Quaternion(-0.014914802, 0.10769387, -0.11482355, 0.9874184)
+bones/18/rotation = Quaternion(-0.00021287054, -0.0021616896, -0.00410133, 0.9999893)
+bones/21/rotation = Quaternion(2.101332e-05, 0.28294823, -0.007673815, 0.9591046)
+bones/23/rotation = Quaternion(0.015379024, 0.19784573, 0.071255155, 0.977519)
+bones/24/rotation = Quaternion(-9.915567e-05, -0.0022840903, -0.0034608324, 0.9999914)
+bones/26/rotation = Quaternion(-0.05381554, -0.0025831424, 0.99675995, -0.059722915)
+bones/28/rotation = Quaternion(0.0003957405, -0.084234186, -0.057287116, 0.9947979)
+bones/30/rotation = Quaternion(-0.00024566246, 0.3756428, 0.0011173252, 0.9267639)
+
+[node name="Cube_009" parent="NPC2/Robot/root_003/Skeleton3D" index="0" unique_id=1448632509]
+surface_material_override/0 = SubResource("StandardMaterial3D_s6eg2")
+surface_material_override/7 = SubResource("StandardMaterial3D_glsmu")
+
+[node name="MeetingPoint" type="Marker3D" parent="." unique_id=1973974978]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, -17)
+
+[node name="PointsOfInterest" type="Node3D" parent="." unique_id=372551343]
+
+[node name="BalloonStand" type="Marker3D" parent="PointsOfInterest" unique_id=1416894904]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 28, 0, -8)
+script = ExtResource("8_441x5")
+Interest = 1.15
+Capacity = 4
+MinStay = 9.0
+MaxStay = 18.0
+
+[node name="BigTent" type="Marker3D" parent="PointsOfInterest" unique_id=121251581]
+transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, 16, 0, -6)
+script = ExtResource("8_441x5")
+Capacity = 4
+MinStay = 10.0
+
+[node name="FerrisWheel" type="Marker3D" parent="PointsOfInterest" unique_id=953762282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -29)
+script = ExtResource("8_441x5")
+Interest = 1.2
+Capacity = 5
+MinStay = 12.0
+MaxStay = 23.0
+
+[node name="Carousel" type="Marker3D" parent="PointsOfInterest" unique_id=1364089182]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 24, 0, 16)
+script = ExtResource("8_441x5")
+Capacity = 4
+MinStay = 11.0
+MaxStay = 21.0
+
+[node name="SwingRide" type="Marker3D" parent="PointsOfInterest" unique_id=430707244]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -21, 0, 1)
+script = ExtResource("8_441x5")
+Interest = 1.05
+Capacity = 4
+MinStay = 10.0
+MaxStay = 18.0
+
+[node name="WestBooth" type="Marker3D" parent="PointsOfInterest" unique_id=55423893]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -31, 0, 17)
+script = ExtResource("8_441x5")
+Interest = 0.92
+MinStay = 9.0
+MaxStay = 17.0
+
+[node name="SmallTent" type="Marker3D" parent="PointsOfInterest" unique_id=812186934]
+transform = Transform3D(0.90630776, 0, -0.42261827, 0, 1, 0, 0.42261827, 0, 0.90630776, 24, 0, -22)
+script = ExtResource("8_441x5")
+Interest = 0.98
+MaxStay = 19.0
+
+[node name="Entrance" type="Marker3D" parent="PointsOfInterest" unique_id=1589436087]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -24, 0, 35)
+script = ExtResource("8_441x5")
+Interest = 0.85
+MaxStay = 16.0
+
+[node name="NPC3" parent="." unique_id=2045074264 node_paths=PackedStringArray("_pointsOfInterest") instance=ExtResource("5_hlsmc")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 27, 0, -6)
+_pointsOfInterest = NodePath("../PointsOfInterest")
+MouseSpeed = 6.0
+Energy = 0.88
+VisitChance = 0.9
+FollowChance = 0.82
+JumpChance = 0.54
+FidgetChance = 0.3
+SocialChance = 0.87
+AfkChance = 0.03
+
+[node name="Cube_009" parent="NPC3/Robot/root_003/Skeleton3D" parent_id_path=PackedInt32Array(2045074264, 396463528, 1599420638) index="0" unique_id=1448632509]
+surface_material_override/0 = SubResource("StandardMaterial3D_phvbg")
+surface_material_override/7 = SubResource("StandardMaterial3D_3q32m")
+
+[node name="NPC4" parent="." unique_id=1251068238 node_paths=PackedStringArray("_pointsOfInterest") instance=ExtResource("5_hlsmc")]
+transform = Transform3D(0.88294756, 0, -0.46947157, 0, 1, 0, 0.46947157, 0, 0.88294756, 23, 0, -18)
+_pointsOfInterest = NodePath("../PointsOfInterest")
+MouseSpeed = 4.4
+Energy = 0.44
+VisitChance = 0.6
+FollowChance = 0.1
+JumpChance = 0.12
+FidgetChance = 0.24
+SocialChance = 0.16
+AfkChance = 0.06
+
+[node name="Cube_009" parent="NPC4/Robot/root_003/Skeleton3D" parent_id_path=PackedInt32Array(1251068238, 396463528, 1599420638) index="0" unique_id=1448632509]
+surface_material_override/0 = SubResource("StandardMaterial3D_8hrlh")
+surface_material_override/7 = SubResource("StandardMaterial3D_5ox4q")
+
+[node name="NPC5" parent="." unique_id=1664566402 node_paths=PackedStringArray("_pointsOfInterest") instance=ExtResource("5_hlsmc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -26)
+_pointsOfInterest = NodePath("../PointsOfInterest")
+MouseSpeed = 5.2
+Energy = 0.65
+VisitChance = 0.94
+FollowChance = 0.83
+JumpChance = 0.44
+FidgetChance = 0.12
+SocialChance = 0.64
+AfkChance = 0.01
+
+[node name="Cube_009" parent="NPC5/Robot/root_003/Skeleton3D" parent_id_path=PackedInt32Array(1664566402, 396463528, 1599420638) index="0" unique_id=1448632509]
+surface_material_override/0 = SubResource("StandardMaterial3D_mw5nc")
+surface_material_override/7 = SubResource("StandardMaterial3D_7t3s2")
+
+[node name="NPC6" parent="." unique_id=1477438569 node_paths=PackedStringArray("_pointsOfInterest") instance=ExtResource("5_hlsmc")]
+transform = Transform3D(0.9781476, 0, 0.2079117, 0, 1, 0, -0.2079117, 0, 0.9781476, 5, 0, -27)
+_pointsOfInterest = NodePath("../PointsOfInterest")
+MouseSpeed = 5.9
+Energy = 0.82
+VisitChance = 0.92
+FollowChance = 0.92
+JumpChance = 0.49
+FidgetChance = 0.22
+SocialChance = 0.8
+AfkChance = 0.02
+
+[node name="Cube_009" parent="NPC6/Robot/root_003/Skeleton3D" parent_id_path=PackedInt32Array(1477438569, 396463528, 1599420638) index="0" unique_id=1448632509]
+surface_material_override/0 = SubResource("StandardMaterial3D_7n2o6")
+surface_material_override/7 = SubResource("StandardMaterial3D_rtbv5")
+
+[node name="NPC7" parent="." unique_id=1248099745 node_paths=PackedStringArray("_pointsOfInterest") instance=ExtResource("5_hlsmc")]
+transform = Transform3D(-0.9659258, 0, 0.25881913, 0, 1, 0, -0.25881913, 0, -0.9659258, 22, 0, 14)
+_pointsOfInterest = NodePath("../PointsOfInterest")
+MouseSpeed = 4.8
+Energy = 0.52
+VisitChance = 0.84
+FollowChance = 0.55
+JumpChance = 0.32
+FidgetChance = 0.1
+SocialChance = 0.62
+AfkChance = 0.04
+
+[node name="Cube_009" parent="NPC7/Robot/root_003/Skeleton3D" parent_id_path=PackedInt32Array(1248099745, 396463528, 1599420638) index="0" unique_id=1448632509]
+surface_material_override/0 = SubResource("StandardMaterial3D_qrwm6")
+surface_material_override/7 = SubResource("StandardMaterial3D_0vypl")
+
+[node name="NPC8" parent="." unique_id=582634319 node_paths=PackedStringArray("_pointsOfInterest") instance=ExtResource("5_hlsmc")]
+transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, 16, 0, -2)
+_pointsOfInterest = NodePath("../PointsOfInterest")
+Energy = 0.73
+VisitChance = 0.92
+FollowChance = 0.73
+JumpChance = 0.47
+FidgetChance = 0.18
+SocialChance = 0.7
+AfkChance = 0.02
+
+[node name="Cube_009" parent="NPC8/Robot/root_003/Skeleton3D" parent_id_path=PackedInt32Array(582634319, 396463528, 1599420638) index="0" unique_id=1448632509]
+surface_material_override/0 = SubResource("StandardMaterial3D_fm13a")
+surface_material_override/7 = SubResource("StandardMaterial3D_tmir4")
+
+[node name="NPC9" parent="." unique_id=368540918 node_paths=PackedStringArray("_pointsOfInterest") instance=ExtResource("5_hlsmc")]
+transform = Transform3D(0.034899496, 0, 0.99939084, 0, 1, 0, -0.99939084, 0, 0.034899496, -20, 0, 4)
+_pointsOfInterest = NodePath("../PointsOfInterest")
+MouseSpeed = 4.1
+Energy = 0.1
+VisitChance = 0.7
+FollowChance = 0.04
+JumpChance = 0.08
+FidgetChance = 0.13
+SocialChance = 0.08
+AfkChance = 0.16
+
+[node name="Cube_009" parent="NPC9/Robot/root_003/Skeleton3D" parent_id_path=PackedInt32Array(368540918, 396463528, 1599420638) index="0" unique_id=1448632509]
+surface_material_override/0 = SubResource("StandardMaterial3D_bb8k7")
+surface_material_override/7 = SubResource("StandardMaterial3D_trb2f")
+
+[node name="NPC10" parent="." unique_id=113124173 node_paths=PackedStringArray("_pointsOfInterest") instance=ExtResource("5_hlsmc")]
+transform = Transform3D(-0.9781476, 0, 0.20791161, 0, 1, 0, -0.20791161, 0, -0.9781476, -23, 0, 31)
+_pointsOfInterest = NodePath("../PointsOfInterest")
+MouseSpeed = 3.6
+Energy = 0.28
+VisitChance = 0.86
+FollowChance = 0.56
+JumpChance = 0.15
+FidgetChance = 0.16
+SocialChance = 0.38
+AfkChance = 0.1
+
+[node name="Cube_009" parent="NPC10/Robot/root_003/Skeleton3D" parent_id_path=PackedInt32Array(113124173, 396463528, 1599420638) index="0" unique_id=1448632509]
+surface_material_override/0 = SubResource("StandardMaterial3D_8rcoo")
+surface_material_override/7 = SubResource("StandardMaterial3D_jjmck")
+
+[editable path="X"]
+[editable path="X/Robot"]
+[editable path="NPC1"]
+[editable path="NPC1/Robot"]
+[editable path="NPC2"]
+[editable path="NPC2/Robot"]
+[editable path="NPC3"]
+[editable path="NPC3/Robot"]
+[editable path="NPC4"]
+[editable path="NPC4/Robot"]
+[editable path="NPC5"]
+[editable path="NPC5/Robot"]
+[editable path="NPC6"]
+[editable path="NPC6/Robot"]
+[editable path="NPC7"]
+[editable path="NPC7/Robot"]
+[editable path="NPC8"]
+[editable path="NPC8/Robot"]
+[editable path="NPC9"]
+[editable path="NPC9/Robot"]
+[editable path="NPC10"]
+[editable path="NPC10/Robot"]

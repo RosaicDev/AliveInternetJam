@@ -1,20 +1,22 @@
 using Godot;
-using System;
+using Godot.Collections;
 using DialogueManagerRuntime;
 
 public partial class Game : Node3D
 {
 	[Export] public Resource Dialogue;
 	[Export] public string DialogueCue;
-	
-	// Called when the node enters the scene tree for the first time.
+	[Export] private Node3D[] _dialogueNodes = [];
+
 	public override void _Ready()
 	{
-		DialogueManager.ShowDialogueBalloon(Dialogue, DialogueCue);
-	}
+		var nodes = new Dictionary();
+		foreach (var node in _dialogueNodes)
+		{
+			if (node != null)
+				nodes[node.Name.ToString()] = node;
+		}
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
-	{
+		DialogueManager.ShowDialogueBalloon(Dialogue, DialogueCue, [nodes]);
 	}
 }

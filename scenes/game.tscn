@@ -5,10 +5,11 @@
 [ext_resource type="PackedScene" uid="uid://cacasdleyte5m" path="res://scenes/hub.tscn" id="1_yqjtg"]
 [ext_resource type="Resource" uid="uid://c2a4bl8j3mvu1" path="res://dialogue/test.dialogue" id="2_lbhrr"]
 
-[node name="Game" type="Node3D" unique_id=1446663691]
+[node name="Game" type="Node3D" unique_id=1446663691 node_paths=PackedStringArray("_dialogueNodes")]
 script = ExtResource("1_lnu2h")
 Dialogue = ExtResource("2_lbhrr")
 DialogueCue = "start"
+_dialogueNodes = [NodePath("Hub/Player"), NodePath("Hub/X"), NodePath("Hub/NPC1"), NodePath("Hub/NPC2"), NodePath("Hub/MeetingPoint"), NodePath("Hub/NPC3"), NodePath("Hub/NPC4"), NodePath("Hub/NPC5"), NodePath("Hub/NPC6"), NodePath("Hub/NPC7"), NodePath("Hub/NPC8"), NodePath("Hub/NPC9"), NodePath("Hub/NPC10")]
 
 [node name="Hub" parent="." unique_id=1963591861 instance=ExtResource("1_yqjtg")]
 

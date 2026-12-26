@@ -20,7 +20,7 @@ public partial class Robot : CharacterBody3D
 		_animSm = (AnimationNodeStateMachinePlayback)_animationTree.Get("parameters/Ground/playback");
 	}
 
-	protected void Turn(Vector3 direction, double delta)
+	private void Turn(Vector3 direction, double delta)
 	{
 		if (direction == Vector3.Zero) return;
 
@@ -33,8 +33,10 @@ public partial class Robot : CharacterBody3D
 		Rotation = new Vector3(0, nextYaw, 0);
 	}
 
-	protected void Move(Vector3 direction, bool jump, double delta)
+	protected void Move(Vector2 inputDir, float cameraRotation, bool jump, double delta)
 	{
+		inputDir = inputDir.LimitLength();
+		Vector3 direction = new Vector3(inputDir.X, 0, inputDir.Y).Rotated(Vector3.Up, cameraRotation);
 		Vector3 velocity = Velocity;
 
 		// Add the gravity.

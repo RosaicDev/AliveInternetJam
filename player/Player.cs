@@ -74,10 +74,8 @@ public partial class Player : Robot
 
 	public override void _PhysicsProcess(double delta)
 	{
-		// Get direction of input
 		Vector2 inputDir = Input.GetVector("Left", "Right", "Forward", "Backward");
-		Vector3 direction = new Vector3(inputDir.X, 0, inputDir.Y).Rotated(Vector3.Up, _playerCam.GetThirdPersonRotation().Y);
-
-		Move(direction, Input.IsActionJustPressed("Jump"), delta);
+		bool jump = Input.IsActionJustPressed("Jump");
+		Move(inputDir, _playerCam.GetThirdPersonRotation().Y, jump, delta);
 	}
 }

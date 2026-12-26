@@ -3,11 +3,17 @@
 [ext_resource type="Script" uid="uid://co1ncdjbmpi2i" path="res://npc/Npc.cs" id="1_3i1kj"]
 [ext_resource type="PackedScene" uid="uid://c6yu0jy1lvrwb" path="res://models/robot/Robot.fbx" id="2_o6cys"]
 [ext_resource type="AnimationNodeBlendTree" uid="uid://bga5u64hlar2h" path="res://player/robot_animations.tres" id="3_ldo70"]
+[ext_resource type="Script" uid="uid://b45qsatxugogf" path="res://npc/NpcBehaviour.cs" id="4_o6cys"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fnhme"]
 
-[node name="Npc" type="CharacterBody3D" unique_id=1278393393 node_paths=PackedStringArray("_animationTree")]
+[sub_resource type="SphereShape3D" id="SphereShape3D_ldo70"]
+radius = 10.0
+
+[node name="Npc" type="CharacterBody3D" unique_id=1278393393 node_paths=PackedStringArray("_agent", "_behaviour", "_animationTree")]
 script = ExtResource("1_3i1kj")
+_agent = NodePath("NavigationAgent3D")
+_behaviour = NodePath("Behaviour")
 _animationTree = NodePath("Robot/AnimationTree")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=484914219]
@@ -63,5 +69,20 @@ parameters/Jump/active = false
 parameters/Jump/internal_active = false
 parameters/Jump/request = 0
 parameters/Jump/observer = null
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1938380105]
+path_desired_distance = 0.65
+target_desired_distance = 0.6
+path_max_distance = 1.5
+height = 2.0
+
+[node name="Behaviour" type="Area3D" parent="." unique_id=206252485]
+collision_layer = 0
+input_ray_pickable = false
+monitorable = false
+script = ExtResource("4_o6cys")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Behaviour" unique_id=733055790]
+shape = SubResource("SphereShape3D_ldo70")
 
 [editable path="Robot"]

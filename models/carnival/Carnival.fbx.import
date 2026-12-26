@@ -42,11 +42,11 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "nodes": {
-"PATH:Cube_003": {
+"PATH:Border": {
 "generate/physics": true,
 "physics/shape_type": 2
 },
-"PATH:Cube_004": {
+"PATH:Cube_003": {
 "generate/physics": true,
 "physics/shape_type": 2
 },
@@ -58,10 +58,6 @@ _subresources={
 "generate/physics": true,
 "physics/shape_type": 2
 },
-"PATH:Cube_007": {
-"generate/physics": true,
-"physics/shape_type": 2
-},
 "PATH:Cube_008": {
 "generate/physics": true,
 "physics/shape_type": 2
@@ -69,22 +65,6 @@ _subresources={
 "PATH:Cube_012": {
 "generate/physics": true,
 "physics/shape_type": 2
-},
-"PATH:Cube_014": {
-"generate/physics": true,
-"physics/shape_type": 2
-},
-"PATH:Cube_015": {
-"generate/physics": true,
-"physics/shape_type": 1
-},
-"PATH:Cube_016": {
-"generate/physics": true,
-"physics/shape_type": 1
-},
-"PATH:Cube_017": {
-"generate/physics": true,
-"physics/shape_type": 1
 },
 "PATH:Cube_020": {
 "generate/physics": true,
@@ -106,10 +86,6 @@ _subresources={
 "generate/physics": true,
 "physics/shape_type": 2
 },
-"PATH:Cube_025": {
-"generate/physics": true,
-"physics/shape_type": 2
-},
 "PATH:Cube_026": {
 "generate/physics": true,
 "physics/shape_type": 2
@@ -122,11 +98,35 @@ _subresources={
 "generate/physics": true,
 "physics/shape_type": 2
 },
-"PATH:Cube_032": {
+"PATH:Cube_033": {
 "generate/physics": true,
 "physics/shape_type": 2
 },
-"PATH:Cube_033": {
+"PATH:Cube_037": {
+"generate/physics": true,
+"physics/shape_type": 2
+},
+"PATH:Cube_038": {
+"generate/physics": true,
+"physics/shape_type": 1
+},
+"PATH:Cube_039": {
+"generate/physics": true,
+"physics/shape_type": 2
+},
+"PATH:Cube_040": {
+"generate/physics": true,
+"physics/shape_type": 2
+},
+"PATH:Cube_041": {
+"generate/physics": true,
+"physics/shape_type": 2
+},
+"PATH:Cube_043": {
+"generate/physics": true,
+"physics/shape_type": 2
+},
+"PATH:Cube_044": {
 "generate/physics": true,
 "physics/shape_type": 2
 },
@@ -138,10 +138,6 @@ _subresources={
 "generate/physics": true,
 "physics/shape_type": 2
 },
-"PATH:Cylinder_005": {
-"generate/physics": true,
-"physics/shape_type": 2
-},
 "PATH:Cylinder_010": {
 "generate/physics": true,
 "physics/shape_type": 2
@@ -150,14 +146,7 @@ _subresources={
 "generate/physics": true,
 "physics/shape_type": 2
 },
-"PATH:Cylinder_013": {
-"generate/physics": true,
-"physics/shape_type": 2
-},
 "PATH:Cylinder_014": {
-"generate/physics": true
-},
-"PATH:GroundFloor": {
 "generate/physics": true
 }
 }
