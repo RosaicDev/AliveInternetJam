@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dc5nkii6mgjky"]
+
+[ext_resource type="Texture2D" uid="uid://b0k6qt5cjehrn" path="res://models/treeline/Treeline.png" id="1_84hs5"]
+
+[node name="Trees" type="Node3D" unique_id=1023985798]
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1415168539]
+texture = ExtResource("1_84hs5")

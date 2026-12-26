@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://1c4yubmgi3u3"]
+
+[ext_resource type="PackedScene" uid="uid://dl125nceq0wi8" path="res://scenes/game.tscn" id="1_nq7pd"]
+
+[sub_resource type="Environment" id="Environment_21qr3"]
+background_mode = 1
+background_color = Color(0.7531616, 0.8048086, 0.9129092, 1)
+
+[node name="Angeltesting" type="Node3D" unique_id=575901208]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=120651837]
+environment = SubResource("Environment_21qr3")
+
+[node name="Game" parent="." unique_id=1446663691 instance=ExtResource("1_nq7pd")]

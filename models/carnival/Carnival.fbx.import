@@ -148,6 +148,10 @@ _subresources={
 },
 "PATH:Cylinder_014": {
 "generate/physics": true
+},
+"PATH:GroundFloor": {
+"generate/physics": true,
+"physics/shape_type": 2
 }
 }
 }
