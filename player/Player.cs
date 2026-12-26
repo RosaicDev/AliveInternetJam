@@ -1,6 +1,4 @@
 using Godot;
-using System;
-using DialogueManagerRuntime;
 using PhantomCamera;
 
 public partial class Player : Robot
@@ -21,10 +19,10 @@ public partial class Player : Robot
 	[Export(PropertyHint.Range, "0, 20, 1")]
 	public float MinZoom;
 
-	[Export] private Resource _dialogueResource;
-	[Export] private string _dialogueCue;
+	[Export] private Node3D _camera;
  	
-	private PhantomCamera3D _playerCam;
+	public PhantomCamera3D PlayerCam { get; private set; }
+	public bool ControlsEnabled { get; set; } = true;
 	
 	private Vector2 _prevMousePos;
 
@@ -32,15 +30,17 @@ public partial class Player : Robot
 	{
 		base._Ready();
 		Input.SetMouseMode(Input.MouseModeEnum.Visible);
-		_playerCam = GetNode<Node3D>("%PlayerCam").AsPhantomCamera3D();
+		PlayerCam = _camera.AsPhantomCamera3D();
 	}
 
 	public override void _UnhandledInput(InputEvent @event)
 	{
+		if (!ControlsEnabled) return;
+
 		if (@event is InputEventMouseMotion mouseMotion && Input.MouseMode == Input.MouseModeEnum.Captured)
 		{
-			var currentRotation = _playerCam.GetThirdPersonRotation();
-			_playerCam.SetThirdPersonRotation(
+			var currentRotation = PlayerCam.GetThirdPersonRotation();
+			PlayerCam.SetThirdPersonRotation(
 				new Vector3(
 					Mathf.Clamp(
 						currentRotation.X - mouseMotion.Relative.Y * MouseSensitivity,
@@ -53,11 +53,11 @@ public partial class Player : Robot
 			);
 		}
 
-		if (@event.IsActionPressed("ZoomIn") && _playerCam.SpringLength > MinZoom)
-			_playerCam.SpringLength -= ZoomSensitivity;
+		if (@event.IsActionPressed("ZoomIn") && PlayerCam.SpringLength > MinZoom)
+			PlayerCam.SpringLength -= ZoomSensitivity;
 		
-		if (@event.IsActionPressed("ZoomOut") && _playerCam.SpringLength < MaxZoom)
-			_playerCam.SpringLength += ZoomSensitivity;
+		if (@event.IsActionPressed("ZoomOut") && PlayerCam.SpringLength < MaxZoom)
+			PlayerCam.SpringLength += ZoomSensitivity;
 
 		if (@event.IsActionPressed("ToggleCamera"))
 		{
@@ -74,8 +74,8 @@ public partial class Player : Robot
 
 	public override void _PhysicsProcess(double delta)
 	{
-		Vector2 inputDir = Input.GetVector("Left", "Right", "Forward", "Backward");
-		bool jump = Input.IsActionJustPressed("Jump");
-		Move(inputDir, _playerCam.GetThirdPersonRotation().Y, jump, delta);
+		Vector2 inputDir = ControlsEnabled ? Input.GetVector("Left", "Right", "Forward", "Backward") : Vector2.Zero;
+		bool jump = ControlsEnabled && Input.IsActionJustPressed("Jump");
+		Move(inputDir, PlayerCam.GetThirdPersonRotation().Y, jump, delta);
 	}
 }

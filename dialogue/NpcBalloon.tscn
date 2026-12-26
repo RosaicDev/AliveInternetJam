@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://img4cqqqv41a"]
+
+[ext_resource type="Script" uid="uid://b3yaqxa0eq7v" path="res://dialogue/NpcBalloon.cs" id="1_p6iyh"]
+[ext_resource type="Script" uid="uid://b8beyexrpj6n7" path="res://addons/dialogue_manager/nodes/dialogue_label/DialogueLabel.cs" id="3_nmtgv"]
+
+[node name="NpcBalloon" type="CanvasLayer" unique_id=1730146607 node_paths=PackedStringArray("_speaker", "_text", "_next")]
+layer = 2
+script = ExtResource("1_p6iyh")
+_speaker = NodePath("Control/Dialogue/Content/Speaker")
+_text = NodePath("Control/Dialogue/Content/DialogueLabel")
+_next = NodePath("Control/Dialogue/Content/Next")
+
+[node name="Control" type="Control" parent="." unique_id=33014894]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dialogue" type="PanelContainer" parent="Control" unique_id=1728583989]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -130.0
+offset_right = 260.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Content" type="VBoxContainer" parent="Control/Dialogue" unique_id=1268413387]
+layout_mode = 2
+
+[node name="Speaker" type="Label" parent="Control/Dialogue/Content" unique_id=63913854]
+layout_mode = 2
+
+[node name="DialogueLabel" type="RichTextLabel" parent="Control/Dialogue/Content" unique_id=708915230]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 1
+bbcode_enabled = true
+fit_content = true
+script = ExtResource("3_nmtgv")
+
+[node name="Next" type="Button" parent="Control/Dialogue/Content" unique_id=1156432945]
+layout_mode = 2
+size_flags_horizontal = 8
+focus_mode = 0
+text = "Next"

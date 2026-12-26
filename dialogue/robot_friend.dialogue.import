@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://d1rgjg5jk5cnc"
+path="res://.godot/imported/robot_friend.dialogue-6958c70ee8b855d51f8a8e690bf98b41.tres"
+
+[deps]
+
+source_file="res://dialogue/robot_friend.dialogue"
+dest_files=["res://.godot/imported/robot_friend.dialogue-6958c70ee8b855d51f8a8e690bf98b41.tres"]
+
+[params]
+
+defaults=true

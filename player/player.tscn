@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://btyxs5vrtkk1b"]
 
 [ext_resource type="Script" uid="uid://bunvbwdcevh4f" path="res://player/Player.cs" id="1_oul6g"]
-[ext_resource type="Resource" uid="uid://c2a4bl8j3mvu1" path="res://dialogue/test.dialogue" id="2_qjkh3"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="2_yw30f"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_qjkh3"]
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="4_g6k8r"]
@@ -20,21 +19,22 @@ albedo_color = Color(0.97981495, 0, 0.055404313, 1)
 
 [sub_resource type="Resource" id="Resource_boad6"]
 script = ExtResource("3_qjkh3")
+duration = 2.6
+transition = 1
 
 [sub_resource type="Resource" id="Resource_rgyib"]
 script = ExtResource("4_g6k8r")
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_d1od2"]
 
-[node name="Player" type="CharacterBody3D" unique_id=617111590 node_paths=PackedStringArray("_animationTree")]
+[node name="Player" type="CharacterBody3D" unique_id=617111590 node_paths=PackedStringArray("_camera", "_animationTree")]
 script = ExtResource("1_oul6g")
 MinVerticalRange = -1.3962634015954636
 MaxVerticalRange = 0.4709945519431898
 MaxZoom = 15.0
 MinZoom = 4.0
+_camera = NodePath("PlayerCam")
 _animationTree = NodePath("Robot/AnimationTree")
-_dialogueResource = ExtResource("2_qjkh3")
-_dialogueCue = "start"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1282740541]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -73,7 +73,7 @@ metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 [node name="Robot" parent="." unique_id=1965654031 instance=ExtResource("6_g6k8r")]
 transform = Transform3D(-1.18, 0, -1.03158875e-07, 0, 1.18, 0, 1.03158875e-07, 0, -1.18, 0, 0, 0)
 
-[node name="Skeleton3D" parent="Robot/root_003" parent_id_path=PackedInt32Array(1965654031, 1679187084) index="0" unique_id=1599420638]
+[node name="Skeleton3D" parent="Robot/root_003" parent_id_path=PackedInt32Array(1965654031, 1679187084) index="0" unique_id=708911769]
 bones/0/position = Vector3(-1.5446623e-05, -0.0012711585, -1.2674414e-05)
 bones/0/rotation = Quaternion(-0.6722864, 0.070046395, 0.21913803, 0.70363563)
 bones/3/position = Vector3(-5.5337614e-07, 1.9325116, 3.5920257e-07)

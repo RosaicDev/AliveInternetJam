@@ -3,13 +3,40 @@
 [ext_resource type="Script" uid="uid://qy85cpeud5ts" path="res://scenes/Game.cs" id="1_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://bjovwt7knkqw1" path="res://dialogue/Balloon.tscn" id="1_uwrxv"]
 [ext_resource type="PackedScene" uid="uid://cacasdleyte5m" path="res://scenes/hub.tscn" id="1_yqjtg"]
-[ext_resource type="Resource" uid="uid://c2a4bl8j3mvu1" path="res://dialogue/test.dialogue" id="2_lbhrr"]
+[ext_resource type="Resource" uid="uid://bki2mrk3fcqs1" path="res://dialogue/story.dialogue" id="2_vtaks"]
+[ext_resource type="Resource" uid="uid://d1rgjg5jk5cnc" path="res://dialogue/robot_friend.dialogue" id="3_kvpfn"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="4_dinhu"]
 [ext_resource type="PackedScene" uid="uid://dc5nkii6mgjky" path="res://models/treeline/Trees.tscn" id="5_iywne"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="5_kvuet"]
+[ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="6_trtic"]
+[ext_resource type="PackedScene" uid="uid://img4cqqqv41a" path="res://dialogue/NpcBalloon.tscn" id="9_ir15t"]
 
-[node name="Game" type="Node3D" unique_id=1446663691]
+[sub_resource type="Resource" id="Resource_ca42v"]
+script = ExtResource("5_kvuet")
+
+[sub_resource type="Resource" id="Resource_rysoc"]
+script = ExtResource("6_trtic")
+
+[node name="Game" type="Node3D" unique_id=1446663691 node_paths=PackedStringArray("_dialogueNodes", "_player", "_camera", "_joinCam", "_chat", "_robotFriend", "_npcBalloon")]
 script = ExtResource("1_lnu2h")
-Dialogue = ExtResource("2_lbhrr")
+Dialogue = ExtResource("2_vtaks")
 DialogueCue = "start"
+_dialogueNodes = [NodePath("Hub/X")]
+_player = NodePath("Hub/Player")
+_camera = NodePath("Hub/Camera3D")
+_joinCam = NodePath("JoinCam")
+_chat = NodePath("UI/ChatUI")
+_robotFriend = NodePath("Hub/RobotFriend/Talk")
+_friendDialogue = ExtResource("3_kvpfn")
+_npcBalloon = NodePath("UI/NpcBalloon")
+
+[node name="JoinCam" type="Node3D" parent="." unique_id=1686946004]
+transform = Transform3D(1, 0, 0, 0, 0.45631668, 0.8898175, 0, -0.8898175, 0.45631668, -24.914337, 21, 47.12671)
+script = ExtResource("4_dinhu")
+priority = 10
+tween_resource = SubResource("Resource_ca42v")
+tween_on_load = false
+camera_3d_resource = SubResource("Resource_rysoc")
 
 [node name="Hub" parent="." unique_id=1963591861 instance=ExtResource("1_yqjtg")]
 
@@ -24,6 +51,9 @@ mouse_filter = 2
 metadata/_edit_use_anchors_ = true
 
 [node name="ChatUI" parent="UI" unique_id=615431052 groups=["chat_balloon"] instance=ExtResource("1_uwrxv")]
+
+[node name="NpcBalloon" parent="UI" unique_id=1730146607 instance=ExtResource("9_ir15t")]
+visible = false
 
 [node name="Trees" parent="." unique_id=1023985798 instance=ExtResource("5_iywne")]
 transform = Transform3D(3.2368653, 0, 0, 0, 3.2368653, 0, 0, 0, 3.2368653, 11.020918, 16.944016, 54.794113)

@@ -6,6 +6,8 @@ public partial class InteractComponent : Area3D
 {
 	[Export] private Area3D _range;
 	
+	public event Action Interacted;
+
 	private bool _hovered;
 	private bool _inRange;
 	
@@ -45,6 +47,7 @@ public partial class InteractComponent : Area3D
 		{
 			if (input.IsActionPressed("Select") && _inRange && Input.MouseMode == Input.MouseModeEnum.Visible)
 			{
+				Interacted?.Invoke();
 				StoryManager.Instance.Interact(Name);
 			}
 		};

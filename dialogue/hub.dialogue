@@ -1,0 +1,17 @@
+~ arrival
+Player joined the game.
+=> END
+
+~ x_joins
+do X.Join()
+X joined the game. [next=1]
+X: (Greet the player.) [next=3]
+=> END
+
+~ minigame
+X: (Invite the player to play.) [next=3]
+=> END
+
+~ happy_time
+X: (Cult stuff here.) [next=3]
+=> END

@@ -1,6 +1,7 @@
 using Godot;
 using Godot.Collections;
 using DialogueManagerRuntime;
+using PhantomCamera;
 
 public partial class Game : Node3D
 {
@@ -8,7 +9,46 @@ public partial class Game : Node3D
 	[Export] public string DialogueCue;
 	[Export] private Node3D[] _dialogueNodes = [];
 
+	[Export] private Player _player;
+	[Export] private Camera3D _camera;
+	[Export] private Node3D _joinCam;
+	[Export] private DialogueBalloon _chat;
+	[Export] private InteractComponent _robotFriend;
+	[Export] private Resource _friendDialogue;
+	[Export] private NpcBalloon _npcBalloon;
+
 	public override void _Ready()
+	{
+		_player.ControlsEnabled = false;
+		_camera.GlobalTransform = _joinCam.GlobalTransform;
+		_joinCam.AsPhantomCamera3D().TweenCompleted += _joinCam.Hide;
+		_player.PlayerCam.TweenCompleted += FinishIntro;
+		_robotFriend.Interacted += TalkToFriend;
+		_npcBalloon.Closed += () => SetPlaying(true);
+
+		StartDialogue();
+	}
+
+	private void FinishIntro()
+	{
+		_player.PlayerCam.TweenCompleted -= FinishIntro;
+		_player.ControlsEnabled = true;
+	}
+
+	private void SetPlaying(bool playing)
+	{
+		_player.ControlsEnabled = playing;
+		_chat.Visible = playing;
+	}
+
+	private void TalkToFriend()
+	{
+		if (!_player.ControlsEnabled) return;
+		SetPlaying(false);
+		DialogueManager.ShowDialogueBalloonScene(_npcBalloon, _friendDialogue);
+	}
+
+	private void StartDialogue()
 	{
 		var nodes = new Dictionary();
 		foreach (var node in _dialogueNodes)

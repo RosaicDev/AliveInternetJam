@@ -1,0 +1,9 @@
+import "res://dialogue/hub.dialogue" as hub
+
+~ start
+=>< hub/arrival
+do wait(120)
+=>< hub/x_joins
+=>< hub/minigame
+=>< hub/happy_time
+=> END
