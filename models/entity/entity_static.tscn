@@ -47,7 +47,37 @@ _data = {
 
 [node name="entity" parent="." unique_id=1051613571 instance=ExtResource("1_oa2ui")]
 
+[node name="Skeleton3D" parent="entity/Armature_002" parent_id_path=PackedInt32Array(1051613571, 1699785768) index="0" unique_id=512931509]
+bones/1/position = Vector3(0.032421183, 0, -3.1664968e-10)
+bones/1/rotation = Quaternion(-0.059815425, 0.10928328, -0.006588269, 0.99218744)
+bones/3/rotation = Quaternion(-0.8167499, 0.044003304, 0.0547406, 0.57270145)
+bones/4/rotation = Quaternion(-1.3677614e-08, -3.143456e-08, 0.24192125, 0.97029597)
+bones/5/rotation = Quaternion(0.776093, -0.048530772, 0.13132456, 0.61488086)
+bones/5/scale = Vector3(0.9999982, 1.0000091, 0.9999996)
+bones/6/rotation = Quaternion(-3.9581337e-08, 9.313267e-10, -0.0024933517, 0.99999696)
+bones/6/scale = Vector3(0.9999994, 1, 0.99999994)
+bones/8/rotation = Quaternion(-0.002008729, 0.08652448, 0.010276029, 0.9961947)
+bones/9/rotation = Quaternion(-0.044619434, -0.01035525, 0.0110965, 0.9988888)
+bones/11/rotation = Quaternion(0.28287044, -0.6201937, 0.04730881, 0.7301411)
+bones/12/rotation = Quaternion(0.003722717, 0.38320935, 0.45121437, 0.80594194)
+bones/13/rotation = Quaternion(-0.649724, -0.28852737, 0.12737459, 0.69165486)
+bones/14/rotation = Quaternion(4.6292254e-07, 0.6422344, -5.370388e-07, 0.76650834)
+bones/15/rotation = Quaternion(0.1592336, -0.60310614, 0.0049119517, 0.78159034)
+bones/17/rotation = Quaternion(-0.6280937, -0.61032784, -0.043512765, 0.48073384)
+bones/18/rotation = Quaternion(-0.0029890859, 0.43468595, -0.24585105, 0.8663698)
+bones/19/rotation = Quaternion(0.1832999, -0.4440977, -0.2242717, 0.84786826)
+bones/20/position = Vector3(0.0051603084, 0.0011798855, 0.01287832)
+bones/20/rotation = Quaternion(-0.6609426, -0.25130635, -0.25130635, 0.6609426)
+bones/21/position = Vector3(-2.0593404e-07, -6.03706e-07, -3.0905685e-08)
+bones/21/rotation = Quaternion(-1.6646463e-10, 7.383464e-08, 0.96928, -0.24595983)
+bones/22/rotation = Quaternion(-7.362432e-10, -3.220107e-08, -0.42348185, 0.90590465)
+bones/23/position = Vector3(0.0022154273, -0.0005374185, -0.0075541725)
+bones/23/rotation = Quaternion(0.350114, -0.6143454, 0.6143453, 0.35011405)
+bones/24/position = Vector3(-3.173299e-05, -0.00010209609, 6.375145e-06)
+bones/25/rotation = Quaternion(7.970027e-10, -1.4880645e-08, 0.19569802, 0.9806642)
+
 [node name="AnimationPlayer2" type="AnimationPlayer" parent="entity" unique_id=1424411180]
 libraries/ = SubResource("AnimationLibrary_70txp")
+autoplay = &"Static"
 
 [editable path="entity"]
