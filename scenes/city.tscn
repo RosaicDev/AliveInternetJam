@@ -2,6 +2,11 @@
 
 [ext_resource type="NavigationMesh" uid="uid://cuqgtmbp6x1vb" path="res://scenes/city_navigation.tres" id="1_58ubr"]
 [ext_resource type="PackedScene" uid="uid://bjeocnltfi18f" path="res://models/city/city.fbx" id="1_bih7l"]
+[ext_resource type="PackedScene" uid="uid://yu0linmrehum" path="res://models/train/models/SM_Bench_Wood_A.fbx" id="3_drx7m"]
+[ext_resource type="PackedScene" uid="uid://bek5uv16ve2x" path="res://models/train/models/SM_LampPost_Victorian_A.fbx" id="4_8uhr2"]
+[ext_resource type="PackedScene" uid="uid://w15idqikddyd" path="res://models/train/models/SM_TicketBooth_A.fbx" id="5_3br4m"]
+[ext_resource type="PackedScene" uid="uid://dn2ai1bmiicl7" path="res://models/train/models/SM_Bin_Station_A.fbx" id="6_4lp1f"]
+[ext_resource type="PackedScene" uid="uid://to130qtpqtq3" path="res://models/train/models/SM_DepartureBoard_A.fbx" id="7_07bxp"]
 
 [node name="City" type="Node3D" unique_id=1824793164]
 
@@ -19,3 +24,21 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 33.5
 
 [node name="Elevator" type="Marker3D" parent="." unique_id=1789654663]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 163.5, 0.025, 0)
+
+[node name="SM_Bench_Wood_A" parent="." unique_id=660783515 instance=ExtResource("3_drx7m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 171.51396, 0.119999915, -5.53397)
+
+[node name="SM_Bench_Wood_A2" parent="." unique_id=1876727406 instance=ExtResource("3_drx7m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 173.61584, 0.119999915, -5.53397)
+
+[node name="SM_LampPost_Victorian_A" parent="." unique_id=1965923488 instance=ExtResource("4_8uhr2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 167.77472, 0.11999943, -3.7942235)
+
+[node name="SM_TicketBooth_A" parent="." unique_id=1984252866 instance=ExtResource("5_3br4m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168.95966, 0.11999859, -5.953154)
+
+[node name="SM_Bin_Station_A" parent="." unique_id=932404131 instance=ExtResource("6_4lp1f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 170.35558, 0.11999944, -4.7257633)
+
+[node name="SM_DepartureBoard_A" parent="." unique_id=1970553158 instance=ExtResource("7_07bxp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 175.92154, 0.119999416, -4.072464)
