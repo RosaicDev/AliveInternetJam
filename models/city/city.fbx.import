@@ -41,6 +41,63 @@ materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
 _subresources={
+"materials": {
+"Building": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/city/materials/Building01.tres",
+"use_external/path": "uid://ctt4qh48spmy6"
+},
+"Building2": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/city/materials/Building02.tres",
+"use_external/path": "uid://dtsqan67psuef"
+},
+"Building3": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/city/materials/Building03.tres",
+"use_external/path": "uid://bpyr0rmpy64ph"
+},
+"Building4": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/city/materials/Building04.tres",
+"use_external/path": "uid://dp68gfere1ivd"
+},
+"Building5": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/city/materials/Building05.tres",
+"use_external/path": "uid://cjl7pduvitl1n"
+},
+"Building6": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/city/materials/Building06.tres",
+"use_external/path": "uid://b7n6a1mcfdh0f"
+},
+"Building7": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/city/materials/Building07.tres",
+"use_external/path": "uid://cutsaunhdc0wh"
+},
+"Building8": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/city/materials/Building08.tres",
+"use_external/path": "uid://bdwauyq762i32"
+},
+"Concrete": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/city/materials/Concrete.tres",
+"use_external/path": "uid://chilcjnmcty7g"
+},
+"Road": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/city/materials/Asphalt.tres",
+"use_external/path": "uid://dtucfvplpir02"
+},
+"RoadStriped": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://models/city/materials/AsphaltStriped.tres",
+"use_external/path": "uid://bq55f0y5110lv"
+}
+},
 "nodes": {
 "PATH:Cube_008": {
 "generate/physics": true,
@@ -179,10 +236,6 @@ _subresources={
 "physics/shape_type": 2
 },
 "PATH:Cube_042": {
-"generate/physics": true,
-"physics/shape_type": 2
-},
-"PATH:Cube_043": {
 "generate/physics": true,
 "physics/shape_type": 2
 },

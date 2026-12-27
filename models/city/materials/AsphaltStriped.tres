@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bq55f0y5110lv"]
+
+[ext_resource type="Texture2D" uid="uid://dh5lip20ulclr" path="res://models/city/textures/AsphaltStriped.png" id="1_el51j"]
+
+[resource]
+albedo_texture = ExtResource("1_el51j")
+texture_filter = 0

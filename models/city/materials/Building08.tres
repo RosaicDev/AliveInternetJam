@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bdwauyq762i32"]
+
+[ext_resource type="Texture2D" uid="uid://ckx86wddln5n8" path="res://models/city/textures/Building8.png" id="1_7ecuc"]
+
+[resource]
+albedo_texture = ExtResource("1_7ecuc")
+texture_filter = 0
