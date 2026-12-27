@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://bb1wr4v6tfx71"]
+
+[ext_resource type="PackedScene" uid="uid://ic7mlpaujm3x" path="res://models/entity/models/entity.fbx" id="1_oa2ui"]
+[ext_resource type="Material" uid="uid://carl6f3yy526v" path="res://models/entity/materials/Static1.tres" id="2_obpvn"]
+[ext_resource type="Material" uid="uid://ctb3bxwbeyais" path="res://models/entity/materials/Static2.tres" id="3_ymm46"]
+[ext_resource type="Material" uid="uid://bht15mm5jt4er" path="res://models/entity/materials/Static3.tres" id="4_21uge"]
+
+[sub_resource type="Animation" id="Animation_mqtbe"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Armature_002/Skeleton3D/Cube_015:surface_material_override/0")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [null]
+}
+
+[sub_resource type="Animation" id="Animation_ux76o"]
+resource_name = "Static"
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Armature_002/Skeleton3D/Cube_015:surface_material_override/0")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.13333334, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("2_obpvn"), ExtResource("3_ymm46"), ExtResource("4_21uge"), ExtResource("2_obpvn")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_70txp"]
+_data = {
+&"RESET": SubResource("Animation_mqtbe"),
+&"Static": SubResource("Animation_ux76o")
+}
+
+[node name="Node3D" type="Node3D" unique_id=820043331]
+
+[node name="entity" parent="." unique_id=1051613571 instance=ExtResource("1_oa2ui")]
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="entity" unique_id=1424411180]
+libraries/ = SubResource("AnimationLibrary_70txp")
+
+[editable path="entity"]
