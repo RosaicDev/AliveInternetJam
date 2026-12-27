@@ -1,9 +1,7 @@
 [gd_scene format=3 uid="uid://cacasdleyte5m"]
 
-[ext_resource type="PackedScene" uid="uid://btyxs5vrtkk1b" path="res://player/player.tscn" id="1_qssp3"]
 [ext_resource type="Script" uid="uid://bwpehivwcnwvc" path="res://story/StoryTrigger.cs" id="3_w6xti"]
 [ext_resource type="Script" uid="uid://dsn3w3mys1nod" path="res://story/InteractComponent.cs" id="4_7wvbm"]
-[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="5_bfqb0"]
 [ext_resource type="PackedScene" uid="uid://kers8htfm8d" path="res://npc/npc.tscn" id="5_hlsmc"]
 [ext_resource type="PackedScene" uid="uid://bu4dpdxaeh8g3" path="res://models/carnival/Carnival.fbx" id="6_hlsmc"]
 [ext_resource type="NavigationMesh" uid="uid://b4caj87edjfml" path="res://scenes/hub_navigation.tres" id="7_3wyi3"]
@@ -14,18 +12,6 @@
 [ext_resource type="Material" uid="uid://bfvbjl480iu83" path="res://models/skybox/Skybox.tres" id="12_glsmu"]
 [ext_resource type="PackedScene" uid="uid://c88aljc6f6ynr" path="res://models/water/Water.tscn" id="13_glsmu"]
 [ext_resource type="PackedScene" uid="uid://dwktyocdlewoo" path="res://fishing/duck_fishing.tscn" id="14_phvbg"]
-
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hlsmc"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-
-[sub_resource type="Sky" id="Sky_3wyi3"]
-sky_material = SubResource("ProceduralSkyMaterial_hlsmc")
-
-[sub_resource type="Environment" id="Environment_441x5"]
-background_mode = 2
-sky = SubResource("Sky_3wyi3")
-glow_enabled = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_qssp3"]
 
@@ -58,7 +44,8 @@ emission_energy_multiplier = 0.0
 [sub_resource type="BoxShape3D" id="BoxShape3D_4oyfp"]
 size = Vector3(3.571289, 4.2509155, 1)
 
-[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_441x5"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_s6eg2"]
+size = Vector3(124, 1, 124)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4oyfp"]
 resource_name = "BaseBody"
@@ -228,30 +215,12 @@ radius = 2.35
 
 [node name="Hub" type="Node3D" unique_id=1963591861]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1365348768]
-environment = SubResource("Environment_441x5")
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=66868565]
-transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
-shadow_enabled = true
-
-[node name="Player" parent="." unique_id=617111590 instance=ExtResource("1_qssp3")]
+[node name="HubSpawn" type="Marker3D" parent="." unique_id=2137090612]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.914337, 0, 38.12671)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=858924970]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7822647, 0.5, -9.811922)
 mesh = SubResource("BoxMesh_qssp3")
-
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1876724975]
-physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 0.9819741, 0.1890154, 0, -0.1890154, 0.9819741, -24.914337, 2.474, 42.677708)
-top_level = true
-
-[node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=389504987]
-process_priority = 300
-process_physics_priority = 300
-script = ExtResource("5_bfqb0")
-metadata/_custom_type_script = "uid://bd046eokvcnu2"
 
 [node name="TestArea" type="Area3D" parent="." unique_id=236283527]
 process_mode = 4
@@ -407,7 +376,8 @@ shape = SubResource("BoxShape3D_4oyfp")
 [node name="Floor" type="StaticBody3D" parent="." unique_id=1496595953]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=262645363]
-shape = SubResource("WorldBoundaryShape3D_441x5")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_s6eg2")
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1626315075]
 navigation_mesh = ExtResource("7_3wyi3")
@@ -1469,6 +1439,15 @@ transform = Transform3D(-2.4421241, 0, 0.012872577, 0, 2.442158, 0, -0.012872577
 
 [node name="Trees7" parent="." unique_id=640426981 instance=ExtResource("10_4oyfp")]
 transform = Transform3D(-2.4421241, 0, 0.012872577, 0, 2.442158, 0, -0.012872577, 0, -2.4421241, -21.767082, 12.858664, -51.117)
+
+[node name="Trees12" parent="." unique_id=1525356406 instance=ExtResource("10_4oyfp")]
+transform = Transform3D(3.2368653, 0, 0, 0, 3.2368653, 0, 0, 0, 3.2368653, 11.020918, 16.944016, 54.794113)
+
+[node name="Trees13" parent="." unique_id=1805177627 instance=ExtResource("10_4oyfp")]
+transform = Transform3D(2.5073082, 0, 2.0471206, 0, 3.2368653, 0, -2.0471206, 0, 2.5073082, 47.77567, 16.944016, 44.02752)
+
+[node name="Trees14" parent="." unique_id=718314477 instance=ExtResource("10_4oyfp")]
+transform = Transform3D(0.4474485, 0, 3.2057898, 0, 3.236865, 0, -3.2057898, 0, 0.4474485, 54.31752, 16.944016, 7.9059153)
 
 [node name="Skybox" parent="." unique_id=1409889848 instance=ExtResource("11_s6eg2")]
 transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 0, 0, 0)

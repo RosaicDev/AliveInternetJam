@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://cukiriuyn4dil"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_87b3d"]
+albedo_color = Color(0.25490198, 0.24313726, 0.27450982, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0kh2r"]
+albedo_color = Color(0.8235294, 0.6431373, 0.20392157, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b5tym"]
+albedo_color = Color(0.1882353, 0.1764706, 0.20784314, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6a4bg"]
+albedo_color = Color(0.31764707, 0.28627452, 0.33333334, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nf663"]
+albedo_color = Color(0.47058824, 0.3882353, 0.30588236, 1)
+
+[node name="Carcosa" type="Node3D" unique_id=2017410515]
+
+[node name="Floor" type="CSGBox3D" parent="." unique_id=600094170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -19)
+use_collision = true
+size = Vector3(18, 1, 55)
+material = SubResource("StandardMaterial3D_87b3d")
+
+[node name="Carpet" type="CSGBox3D" parent="." unique_id=530740116]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20)
+size = Vector3(3, 0.05, 40)
+material = SubResource("StandardMaterial3D_0kh2r")
+
+[node name="Hall" type="Node3D" parent="." unique_id=857007495]
+
+[node name="LeftWall" type="CSGBox3D" parent="Hall" unique_id=1337023922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 6.5, -19)
+use_collision = true
+size = Vector3(1, 13, 55)
+material = SubResource("StandardMaterial3D_b5tym")
+
+[node name="LeftPillars" type="Node3D" parent="Hall" unique_id=652794788]
+
+[node name="Pillar1" type="CSGBox3D" parent="Hall/LeftPillars" unique_id=1628545192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 7.5, 0)
+use_collision = true
+size = Vector3(1.6, 15, 1.6)
+material = SubResource("StandardMaterial3D_6a4bg")
+
+[node name="Pillar2" type="CSGBox3D" parent="Hall/LeftPillars" unique_id=1564489614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 7.5, -7)
+use_collision = true
+size = Vector3(1.6, 15, 1.6)
+material = SubResource("StandardMaterial3D_6a4bg")
+
+[node name="Pillar3" type="CSGBox3D" parent="Hall/LeftPillars" unique_id=130531748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 7.5, -14)
+use_collision = true
+size = Vector3(1.6, 15, 1.6)
+material = SubResource("StandardMaterial3D_6a4bg")
+
+[node name="Pillar4" type="CSGBox3D" parent="Hall/LeftPillars" unique_id=1097155990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 7.5, -21)
+use_collision = true
+size = Vector3(1.6, 15, 1.6)
+material = SubResource("StandardMaterial3D_6a4bg")
+
+[node name="Pillar5" type="CSGBox3D" parent="Hall/LeftPillars" unique_id=1544326218]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 7.5, -28)
+use_collision = true
+size = Vector3(1.6, 15, 1.6)
+material = SubResource("StandardMaterial3D_6a4bg")
+
+[node name="Pillar6" type="CSGBox3D" parent="Hall/LeftPillars" unique_id=1850036009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 7.5, -35)
+use_collision = true
+size = Vector3(1.6, 15, 1.6)
+material = SubResource("StandardMaterial3D_6a4bg")
+
+[node name="RightWall" type="CSGBox3D" parent="Hall" unique_id=1667299448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 6.5, -19)
+use_collision = true
+size = Vector3(1, 13, 55)
+material = SubResource("StandardMaterial3D_b5tym")
+
+[node name="RightPillars" type="Node3D" parent="Hall" unique_id=722325936]
+
+[node name="Pillar1" type="CSGBox3D" parent="Hall/RightPillars" unique_id=1915977883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 7.5, 0)
+use_collision = true
+size = Vector3(1.6, 15, 1.6)
+material = SubResource("StandardMaterial3D_6a4bg")
+
+[node name="Pillar2" type="CSGBox3D" parent="Hall/RightPillars" unique_id=228086530]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 7.5, -7)
+use_collision = true
+size = Vector3(1.6, 15, 1.6)
+material = SubResource("StandardMaterial3D_6a4bg")
+
+[node name="Pillar3" type="CSGBox3D" parent="Hall/RightPillars" unique_id=1005583149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 7.5, -14)
+use_collision = true
+size = Vector3(1.6, 15, 1.6)
+material = SubResource("StandardMaterial3D_6a4bg")
+
+[node name="Pillar4" type="CSGBox3D" parent="Hall/RightPillars" unique_id=789805585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 7.5, -21)
+use_collision = true
+size = Vector3(1.6, 15, 1.6)
+material = SubResource("StandardMaterial3D_6a4bg")
+
+[node name="Pillar5" type="CSGBox3D" parent="Hall/RightPillars" unique_id=1302749759]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 7.5, -28)
+use_collision = true
+size = Vector3(1.6, 15, 1.6)
+material = SubResource("StandardMaterial3D_6a4bg")
+
+[node name="Pillar6" type="CSGBox3D" parent="Hall/RightPillars" unique_id=1942127934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 7.5, -35)
+use_collision = true
+size = Vector3(1.6, 15, 1.6)
+material = SubResource("StandardMaterial3D_6a4bg")
+
+[node name="Entrance" type="CSGBox3D" parent="Hall" unique_id=1930282934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, 8)
+use_collision = true
+size = Vector3(18, 13, 1)
+material = SubResource("StandardMaterial3D_b5tym")
+
+[node name="Back" type="CSGBox3D" parent="Hall" unique_id=1254358116]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.5, -46)
+use_collision = true
+size = Vector3(18, 17, 1)
+material = SubResource("StandardMaterial3D_b5tym")
+
+[node name="Pedestal" type="CSGBox3D" parent="." unique_id=1609928848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, -40)
+use_collision = true
+size = Vector3(2, 1.5, 1.5)
+material = SubResource("StandardMaterial3D_nf663")
+
+[node name="CarcosaSpawn" type="Marker3D" parent="." unique_id=754324133]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 2)
+
+[node name="BookSpot" type="Marker3D" parent="." unique_id=2088720702]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -40)

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://d8ks5rphipap"]
+
+[ext_resource type="NavigationMesh" uid="uid://cuqgtmbp6x1vb" path="res://scenes/city_navigation.tres" id="1_58ubr"]
+[ext_resource type="PackedScene" uid="uid://bjeocnltfi18f" path="res://models/city/city.fbx" id="1_bih7l"]
+
+[node name="City" type="Node3D" unique_id=1824793164]
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1963327215]
+navigation_mesh = ExtResource("1_58ubr")
+
+[node name="CityModel" parent="NavigationRegion3D" unique_id=1564788640 instance=ExtResource("1_bih7l")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, -2.1, 0, 2.1)
+
+[node name="CitySpawn" type="Marker3D" parent="." unique_id=1385582250]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+
+[node name="ItemSpot" type="Marker3D" parent="." unique_id=1320548080]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 33.5, 0.15, -37)
+
+[node name="Elevator" type="Marker3D" parent="." unique_id=1789654663]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 163.5, 0.025, 0)
