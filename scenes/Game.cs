@@ -16,6 +16,7 @@ public partial class Game : Node3D
 	[Export] private InteractComponent _robotFriend;
 	[Export] private Resource _friendDialogue;
 	[Export] private NpcBalloon _npcBalloon;
+	[Export] private DuckFishing _duckFishing;
 
 	public override void _Ready()
 	{
@@ -24,6 +25,7 @@ public partial class Game : Node3D
 		_joinCam.AsPhantomCamera3D().TweenCompleted += _joinCam.Hide;
 		_player.PlayerCam.TweenCompleted += FinishIntro;
 		_robotFriend.Interacted += TalkToFriend;
+		_duckFishing.Pond.Interacted += PlayDuckFishing;
 		_npcBalloon.Closed += () => SetPlaying(true);
 
 		StartDialogue();
@@ -46,6 +48,15 @@ public partial class Game : Node3D
 		if (!_player.ControlsEnabled) return;
 		SetPlaying(false);
 		DialogueManager.ShowDialogueBalloonScene(_npcBalloon, _friendDialogue);
+	}
+
+	private async void PlayDuckFishing()
+	{
+		if (!_player.ControlsEnabled) return;
+		SetPlaying(false);
+		bool played = await _duckFishing.Play(_player);
+		SetPlaying(true);
+		if (played) StoryManager.Instance.Interact(_duckFishing.Name);
 	}
 
 	private void StartDialogue()

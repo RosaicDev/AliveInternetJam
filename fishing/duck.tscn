@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://bu4jl0x1sb4ol"]
+
+[ext_resource type="Script" uid="uid://lg3lf7pcm7qh" path="res://fishing/Duck.cs" id="1_62n5v"]
+[ext_resource type="PackedScene" uid="uid://ogt4upv8lax4" path="res://models/duck/Duck.fbx" id="2_wcegu"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_eywl3"]
+radius = 0.75
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qtlgx"]
+shading_mode = 0
+
+[sub_resource type="TorusMesh" id="TorusMesh_y4u0e"]
+material = SubResource("StandardMaterial3D_qtlgx")
+inner_radius = 0.67
+outer_radius = 0.76
+rings = 32
+ring_segments = 6
+
+[sub_resource type="Animation" id="Animation_sa5my"]
+resource_name = "Bob"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 0.3, 1, 0, 0.68, 0, 0.6, 1, 0, 0, 0)
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Ripple:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "scale_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Ripple")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 1, 1, 1, 0.3, 1, 1.34, 1.34, 1.34, 0.6, 1, 1, 1, 1)
+
+[sub_resource type="Animation" id="Animation_jwsjv"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0)
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Ripple:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "scale_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Ripple")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 1, 1, 1)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ch4l2"]
+_data = {
+&"Bob": SubResource("Animation_sa5my"),
+&"RESET": SubResource("Animation_jwsjv")
+}
+
+[node name="Duck" type="PathFollow3D" unique_id=1742632422 node_paths=PackedStringArray("_area", "_animationPlayer")]
+rotation_mode = 1
+use_model_front = true
+script = ExtResource("1_62n5v")
+_area = NodePath("Body")
+_animationPlayer = NodePath("AnimationPlayer")
+
+[node name="Body" type="Area3D" parent="." unique_id=173467049]
+collision_mask = 0
+input_ray_pickable = false
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Body" unique_id=1287679520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0.1)
+shape = SubResource("SphereShape3D_eywl3")
+
+[node name="Duck" parent="Body" unique_id=779269401 instance=ExtResource("2_wcegu")]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, -0.06, 0)
+
+[node name="Ripple" type="MeshInstance3D" parent="." unique_id=1595991247]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+visible = false
+cast_shadow = 0
+mesh = SubResource("TorusMesh_y4u0e")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=298480152]
+libraries/ = SubResource("AnimationLibrary_ch4l2")

@@ -1,0 +1,233 @@
+[gd_scene format=3 uid="uid://dwktyocdlewoo"]
+
+[ext_resource type="Script" uid="uid://cjes75h4lslyk" path="res://fishing/DuckFishing.cs" id="1_rbkm1"]
+[ext_resource type="Script" uid="uid://dsn3w3mys1nod" path="res://story/InteractComponent.cs" id="2_m0oeb"]
+[ext_resource type="PackedScene" uid="uid://bu4jl0x1sb4ol" path="res://fishing/duck.tscn" id="6_lg6kk"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hm0j6"]
+size = Vector3(15, 0.75, 12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bknxv"]
+size = Vector3(17, 4, 7.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cwu13"]
+size = Vector3(15, 0.75, 12)
+
+[sub_resource type="Curve3D" id="Curve3D_8m7ax"]
+closed = true
+_data = {
+"points": PackedVector3Array(-3.7, 0, 0, 3.7, 0, 0, 0, 0, -4.65, 0, 0, -2.15, 0, 0, 2.15, 6.13, 0, -2, 1.25, 0, -1.65, -1.25, 0, 1.65, 5.75, 0, 3.1, 3.5, 0, 0, -3.5, 0, 0, 0, 0, 4.55, 1.2, 0, 1.7, -1.2, 0, -1.7, -5.8, 0, 3, 0, 0, 2.08, 0, 0, -2.08, -6.12, 0, -2.25),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0)
+}
+point_count = 6
+
+[sub_resource type="Curve3D" id="Curve3D_brhu8"]
+closed = true
+_data = {
+"points": PackedVector3Array(2, 0, 0, -2, 0, 0, 0, 0, -2.1, 0, 0, -1.65, 0, 0, 1.65, -3.65, 0, 0, -2.1, 0, 0, 2.1, 0, 0, 0, 0, 2.05, 0, 0, 1.4, 0, 0, -1.4, 3.5, 0, 0.05),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[node name="DuckFishing" type="Node3D" unique_id=2087128411 node_paths=PackedStringArray("Pond", "_playerSpot", "_camera", "_ducks", "_round", "_bobTimer", "_range", "_visitorSpot", "_visitTimer", "_grabTimer", "_waiting", "_leave", "_scoreboard", "_instructions", "_time", "_score", "_opponentScore")]
+script = ExtResource("1_rbkm1")
+Pond = NodePath("Pond")
+_playerSpot = NodePath("PlayerSpot")
+_camera = NodePath("FishingCam")
+_ducks = [NodePath("OuterPath/Duck1"), NodePath("OuterPath/Duck2"), NodePath("OuterPath/Duck3"), NodePath("OuterPath/Duck4"), NodePath("OuterPath/Duck5"), NodePath("OuterPath/Duck6"), NodePath("OuterPath/Duck7"), NodePath("OuterPath/Duck8"), NodePath("InnerPath/Duck1"), NodePath("InnerPath/Duck2"), NodePath("InnerPath/Duck3"), NodePath("InnerPath/Duck4"), NodePath("InnerPath/Duck5")]
+_round = NodePath("Round")
+_bobTimer = NodePath("BobTimer")
+_range = NodePath("Pond/Range")
+_visitorSpot = NodePath("VisitorSpot")
+_visitTimer = NodePath("VisitTimer")
+_grabTimer = NodePath("GrabTimer")
+_waiting = NodePath("HUD/Waiting")
+_leave = NodePath("HUD/Waiting/HBoxContainer/Leave")
+_scoreboard = NodePath("HUD/Scoreboard")
+_instructions = NodePath("HUD/Scoreboard/HBoxContainer/Instructions")
+_time = NodePath("HUD/Scoreboard/HBoxContainer/Time")
+_score = NodePath("HUD/Scoreboard/HBoxContainer/Score")
+_opponentScore = NodePath("HUD/Scoreboard/HBoxContainer/OpponentScore")
+
+[node name="Pond" type="Area3D" parent="." unique_id=1246899721 node_paths=PackedStringArray("_range")]
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("2_m0oeb")
+_range = NodePath("Range")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pond" unique_id=529264098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.095, 0)
+shape = SubResource("BoxShape3D_hm0j6")
+
+[node name="Range" type="Area3D" parent="Pond" unique_id=1380899806]
+collision_layer = 0
+input_ray_pickable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pond/Range" unique_id=675190944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 6.65)
+shape = SubResource("BoxShape3D_bknxv")
+
+[node name="Pool" type="StaticBody3D" parent="." unique_id=1430903266]
+input_ray_pickable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pool" unique_id=326648446]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.095, 0)
+shape = SubResource("BoxShape3D_cwu13")
+
+[node name="PlayerSpot" type="Marker3D" parent="." unique_id=50562268]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, -0.470756, 6.69)
+
+[node name="FishingSpot" type="Marker3D" parent="." unique_id=562262167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, -0.470756, 8.05)
+
+[node name="VisitorSpot" type="Marker3D" parent="." unique_id=1500635209]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, -0.470756, 8.24)
+
+[node name="FishingCam" type="Camera3D" parent="." unique_id=551392927]
+transform = Transform3D(-1, 7.5710346e-08, -4.3711385e-08, 0, 0.49999997, 0.86602545, 8.742278e-08, 0.86602545, -0.49999997, 0, 9.25, -6.3)
+
+[node name="Round" type="Timer" parent="." unique_id=1584503377]
+wait_time = 30.0
+one_shot = true
+
+[node name="BobTimer" type="Timer" parent="." unique_id=478869098]
+wait_time = 1.8
+
+[node name="VisitTimer" type="Timer" parent="." unique_id=254050601]
+wait_time = 12.0
+autostart = true
+
+[node name="GrabTimer" type="Timer" parent="." unique_id=518217952]
+wait_time = 2.2
+autostart = true
+
+[node name="OuterPath" type="Path3D" parent="." unique_id=783525113]
+curve = SubResource("Curve3D_8m7ax")
+
+[node name="Duck1" parent="OuterPath" unique_id=1742632422 instance=ExtResource("6_lg6kk")]
+transform = Transform3D(4.371139e-08, 0, 1, 0, 1, 0, -1, 0, 4.371139e-08, 0, 0, -4.65)
+Speed = 1.5
+
+[node name="Duck2" parent="OuterPath" unique_id=1158339986 instance=ExtResource("6_lg6kk")]
+transform = Transform3D(0.60689723, 0, 0.7947803, 0, 1, 0, -0.7947803, 0, 0.60689723, 5.331077, 0, -3.6673439)
+progress = 5.5002007
+Speed = 1.5
+
+[node name="Duck3" parent="OuterPath" unique_id=1746174254 instance=ExtResource("6_lg6kk")]
+transform = Transform3D(0.99027145, 0, 0.1391491, 0, 1, 0, -0.1391491, 0, 0.99027145, 6.3290577, 0, 0.049646124)
+progress = 9.483105
+Speed = 1.5
+
+[node name="Duck4" parent="OuterPath" unique_id=1857831804 instance=ExtResource("6_lg6kk")]
+transform = Transform3D(0.18731666, 0, -0.98229945, 0, 1, 0, 0.98229945, 0, 0.18731666, 3.7401958, 0, 4.4397187)
+progress = 15.172968
+Speed = 1.5
+
+[node name="Duck5" parent="OuterPath" unique_id=421774776 instance=ExtResource("6_lg6kk")]
+transform = Transform3D(-0.0032262309, 0, -0.9999948, 0, 1, 0, 0.9999948, 0, -0.0032262309, 0.33236656, 0, 4.55056)
+progress = 18.586885
+Speed = 1.5
+
+[node name="Duck6" parent="OuterPath" unique_id=390982889 instance=ExtResource("6_lg6kk")]
+transform = Transform3D(-0.6207758, 0, -0.7839881, 0, 1, 0, 0.7839881, 0, -0.6207758, -5.027023, 0, 3.8503735)
+progress = 24.087086
+Speed = 1.5
+
+[node name="Duck7" parent="OuterPath" unique_id=1011462366 instance=ExtResource("6_lg6kk")]
+transform = Transform3D(-0.99340796, 0, 0.11463259, 0, 1, 0, -0.11463259, 0, -0.99340796, -6.1862507, 0, -1.1986314)
+progress = 29.587286
+Speed = 1.5
+
+[node name="Duck8" parent="OuterPath" unique_id=1649741780 instance=ExtResource("6_lg6kk")]
+transform = Transform3D(-0.24855335, 0, 0.9686182, 0, 1, 0, -0.9686182, 0, -0.24855335, -4.149384, 0, -4.315294)
+progress = 33.759853
+Speed = 1.5
+
+[node name="InnerPath" type="Path3D" parent="." unique_id=817173427]
+curve = SubResource("Curve3D_brhu8")
+
+[node name="Duck1" parent="InnerPath" unique_id=1678897838 instance=ExtResource("6_lg6kk")]
+transform = Transform3D(4.371139e-08, 0, -1, 0, 1, 0, 1, 0, 4.371139e-08, 0, 0, -2.1)
+
+[node name="Duck2" parent="InnerPath" unique_id=633666011 instance=ExtResource("6_lg6kk")]
+transform = Transform3D(0.77774525, 0, -0.6285796, 0, 1, 0, 0.6285796, 0, 0.77774525, -3.280903, 0, -1.1321628)
+progress = 3.5251153
+
+[node name="Duck3" parent="InnerPath" unique_id=540532627 instance=ExtResource("6_lg6kk")]
+transform = Transform3D(0.16219828, 0, 0.9867582, 0, 1, 0, -0.9867582, 0, 0.16219828, -1.5814174, 0, 1.9424818)
+progress = 7.885126
+
+[node name="Duck4" parent="InnerPath" unique_id=1553992117 instance=ExtResource("6_lg6kk")]
+transform = Transform3D(-0.22133026, 0, 0.9751989, 0, 1, 0, -0.9751989, 0, -0.22133026, 1.6498947, 0, 1.8900135)
+progress = 11.131943
+
+[node name="Duck5" parent="InnerPath" unique_id=285014911 instance=ExtResource("6_lg6kk")]
+transform = Transform3D(-0.8765686, 0, -0.4812769, 0, 1, 0, 0.4812769, 0, -0.8765686, 3.2942934, 0, -0.77592874)
+progress = 14.84259
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1959283846]
+
+[node name="Scoreboard" type="PanelContainer" parent="HUD" unique_id=110956394]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -18.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/Scoreboard" unique_id=340086655]
+layout_mode = 2
+
+[node name="Score" type="Label" parent="HUD/Scoreboard/HBoxContainer" unique_id=1620055904]
+layout_mode = 2
+text = "Player: 0"
+
+[node name="VSeparator" type="VSeparator" parent="HUD/Scoreboard/HBoxContainer" unique_id=5120128]
+layout_mode = 2
+
+[node name="OpponentScore" type="Label" parent="HUD/Scoreboard/HBoxContainer" unique_id=449601249]
+layout_mode = 2
+text = "Opponent: 0"
+
+[node name="VSeparator3" type="VSeparator" parent="HUD/Scoreboard/HBoxContainer" unique_id=1503054495]
+layout_mode = 2
+
+[node name="Instructions" type="Label" parent="HUD/Scoreboard/HBoxContainer" unique_id=522222078]
+layout_mode = 2
+text = "Click the bobbing duck"
+
+[node name="VSeparator2" type="VSeparator" parent="HUD/Scoreboard/HBoxContainer" unique_id=247213920]
+layout_mode = 2
+
+[node name="Time" type="Label" parent="HUD/Scoreboard/HBoxContainer" unique_id=853290822]
+layout_mode = 2
+text = "30s"
+horizontal_alignment = 1
+
+[node name="Waiting" type="PanelContainer" parent="HUD" unique_id=26433035]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -18.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/Waiting" unique_id=1783647014]
+layout_mode = 2
+
+[node name="Message" type="Label" parent="HUD/Waiting/HBoxContainer" unique_id=193001276]
+layout_mode = 2
+text = "Waiting for another player..."
+
+[node name="Leave" type="Button" parent="HUD/Waiting/HBoxContainer" unique_id=419295516]
+layout_mode = 2
+text = "Leave"

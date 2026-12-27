@@ -10,7 +10,11 @@ X: (Greet the player.) [next=3]
 => END
 
 ~ minigame
-X: (Invite the player to play.) [next=3]
+X: (Follow me to Duck Fishing.) [next=3]
+do X.LeadTo(FishingSpot, Player)
+do X.Face(DuckFishing)
+X: (Click the pond to play.) [next=0]
+do Story.WaitForInteraction("DuckFishing")
 => END
 
 ~ happy_time

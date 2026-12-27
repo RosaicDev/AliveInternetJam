@@ -17,11 +17,11 @@ script = ExtResource("5_kvuet")
 [sub_resource type="Resource" id="Resource_rysoc"]
 script = ExtResource("6_trtic")
 
-[node name="Game" type="Node3D" unique_id=1446663691 node_paths=PackedStringArray("_dialogueNodes", "_player", "_camera", "_joinCam", "_chat", "_robotFriend", "_npcBalloon")]
+[node name="Game" type="Node3D" unique_id=1446663691 node_paths=PackedStringArray("_dialogueNodes", "_player", "_camera", "_joinCam", "_chat", "_robotFriend", "_npcBalloon", "_duckFishing")]
 script = ExtResource("1_lnu2h")
 Dialogue = ExtResource("2_vtaks")
 DialogueCue = "start"
-_dialogueNodes = [NodePath("Hub/X"), NodePath("Hub/Player")]
+_dialogueNodes = [NodePath("Hub/X"), NodePath("Hub/Player"), NodePath("Hub/DuckFishing"), NodePath("Hub/DuckFishing/FishingSpot")]
 _player = NodePath("Hub/Player")
 _camera = NodePath("Hub/Camera3D")
 _joinCam = NodePath("JoinCam")
@@ -29,6 +29,7 @@ _chat = NodePath("UI/ChatUI")
 _robotFriend = NodePath("Hub/RobotFriend/Talk")
 _friendDialogue = ExtResource("3_kvpfn")
 _npcBalloon = NodePath("UI/NpcBalloon")
+_duckFishing = NodePath("Hub/DuckFishing")
 
 [node name="JoinCam" type="Node3D" parent="." unique_id=1686946004]
 transform = Transform3D(1, 0, 0, 0, 0.45631668, 0.8898175, 0, -0.8898175, 0.45631668, -24.914337, 21, 47.12671)

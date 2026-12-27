@@ -146,7 +146,7 @@ public partial class NpcBehaviour : Area3D
 			_timer = IdleTime(npc);
 	}
 
-	private bool ChoosePlace(Npc npc)
+	internal bool ChoosePlace(Npc npc)
 	{
 		if (npc.PointsOfInterest == null) return false;
 
